@@ -4,7 +4,9 @@ import { Pool } from 'pg';
 import serviceIdentifiers from './identifiers';
 import { makePostgresClient } from './clients/postgres';
 import { UsersDao, IUsersDao } from './dao/users';
-import { IUsersService, UsersService } from './services/users';
+import { IAuthService, AuthService } from './services/auth';
+import { IIndividualsDao, IndividualsDao } from './dao/individuals';
+import { ILegalEntitiesDao, LegalEntitiesDao } from './dao/legal-entities';
 
 const container = new Container();
 
@@ -15,14 +17,26 @@ container
   .whenDefault();
 
 container
+  .bind<IIndividualsDao>(serviceIdentifiers.individualsDao)
+  .to(IndividualsDao)
+  .inSingletonScope()
+  .whenDefault();
+
+container
+  .bind<ILegalEntitiesDao>(serviceIdentifiers.legalEntitiesDao)
+  .to(LegalEntitiesDao)
+  .inSingletonScope()
+  .whenDefault();
+
+container
   .bind<IUsersDao>(serviceIdentifiers.usersDao)
   .to(UsersDao)
   .inSingletonScope()
   .whenDefault();
 
 container
-  .bind<IUsersService>(serviceIdentifiers.usersService)
-  .to(UsersService)
+  .bind<IAuthService>(serviceIdentifiers.authService)
+  .to(AuthService)
   .inSingletonScope()
   .whenDefault();
 

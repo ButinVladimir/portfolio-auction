@@ -3,7 +3,7 @@
 import { z } from 'zod';
 import container from '@/backend/container';
 import serviceIdentifiers from '@/backend/identifiers';
-import { ISignUpUserInput, IUsersService } from '@/backend/services/users';
+import { SignUpUserInput, IAuthService } from '@/backend/services/auth';
 
 const signUpFormSchema = z
   .object({
@@ -53,8 +53,8 @@ export async function signUp(prevState: SignUpFormState, formData: FormData) {
   }
 
   try {
-    const usersService: IUsersService = await container.getAsync(serviceIdentifiers.usersService);
-    const user = await usersService.signUp(formValues as ISignUpUserInput);
+    const usersService: IAuthService = await container.getAsync(serviceIdentifiers.authService);
+    const user = await usersService.signUp(formValues as SignUpUserInput);
     console.log(user);
   } catch (error) {
     console.error(error);
