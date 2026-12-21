@@ -1,13 +1,20 @@
 import { injectable } from 'inversify';
 import { type PoolClient } from 'pg';
 import { AddUserInput, IUsersDao, UserTableRow } from './definitions';
+import { AccountType } from '@/backend/definitions';
 
 @injectable()
 export default class UsersDao implements IUsersDao {
   async addUser(input: AddUserInput, connection: PoolClient): Promise<UserTableRow> {
     const result = await connection.query(
-      'INSERT INTO users (email, password) VALUES ($1, $2) RETURNING id',
-      [input.email, input.password]
+      'INSERT INTO users (email, password, account_type, individual_id, legal_entity_id) VALUES ($1, $2, $3, $4, $5) RETURNING id',
+      [
+        input.email,
+        input.password,
+        input.account_type,
+        input.account_type === AccountType.individual ? input.individual_id : null,
+        input.account_type === AccountType.legalEntity ? input.legal_entity_id : null,
+      ]
     );
 
     const id = result.rows[0].id;

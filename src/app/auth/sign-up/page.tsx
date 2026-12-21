@@ -1,9 +1,9 @@
 import type { Metadata } from 'next';
-import SignUpForm from './ui/sign-up-form';
+import SignUpForm from './_ui/sign-up-form';
 
 export const metadata: Metadata = {
-  title: 'Registration',
-  description: 'Registration form',
+  title: 'Sign Up',
+  description: 'Sign up form',
 };
 
 export default function Page() {

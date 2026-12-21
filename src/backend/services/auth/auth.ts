@@ -1,11 +1,13 @@
 import { inject, injectable } from 'inversify';
 import { Pool } from 'pg';
+import moment from 'moment';
 import { User, IAuthService, SignUpUserCompleteInput } from './definitions';
 import serviceIdentifiers from '@/backend/identifiers';
 import { AddUserInput, UserTableRow, type IUsersDao } from '@/backend/dao/users';
 import { AccountType } from '@/backend/definitions';
 import { type IIndividualsDao } from '@/backend/dao/individuals';
 import { type ILegalEntitiesDao } from '@/backend/dao/legal-entities';
+import { type IUserConfirmationsDao } from '@/backend/dao/user-confirmations/definitions';
 
 @injectable()
 export default class AuthService implements IAuthService {
@@ -17,6 +19,9 @@ export default class AuthService implements IAuthService {
 
   @inject(serviceIdentifiers.usersDao)
   private readonly usersDao!: IUsersDao;
+
+  @inject(serviceIdentifiers.userConfirmationsDao)
+  private readonly userConfirmationsDao!: IUserConfirmationsDao;
 
   @inject(serviceIdentifiers.postgresClient)
   private readonly postgresClient!: Pool;
@@ -45,7 +50,19 @@ export default class AuthService implements IAuthService {
     };
   };
 
-  async signUp(input: SignUpUserCompleteInput): Promise<User> {
+  async getUserByEmail(email: string): Promise<User | undefined> {
+    const connection = await this.postgresClient.connect();
+
+    try {
+      const existingUser = await this.usersDao.getUserByEmail(email, connection);
+
+      return existingUser ? AuthService.mapRowToUser(existingUser) : undefined;
+    } finally {
+      connection.release();
+    }
+  }
+
+  async signUp(input: SignUpUserCompleteInput): Promise<string> {
     const connection = await this.postgresClient.connect();
     await connection.query('BEGIN');
 
@@ -101,9 +118,48 @@ export default class AuthService implements IAuthService {
 
       const userRow = await this.usersDao.addUser(addUserToDaoInput, connection);
 
+      const confirmationId = await this.userConfirmationsDao.addUserConfirmation(
+        {
+          user_id: userRow.id,
+          expiration_date: moment().add(1, 'days').toDate(),
+        },
+        connection
+      );
+
       await connection.query('COMMIT');
 
-      return AuthService.mapRowToUser(userRow);
+      return confirmationId;
+    } catch (error) {
+      await connection.query('ROLLBACK');
+      throw error;
+    } finally {
+      connection.release();
+    }
+  }
+
+  async confirmUser(confirmationId: string): Promise<boolean> {
+    const connection = await this.postgresClient.connect();
+    await connection.query('BEGIN');
+
+    try {
+      const confirmation = await this.userConfirmationsDao.getConfirmationById(
+        confirmationId,
+        connection
+      );
+
+      if (!confirmation) {
+        throw new Error('Confirmation does not exists');
+      }
+
+      if (moment().isAfter(moment(confirmation.expiration_date))) {
+        throw new Error('Confirmation is expired');
+      }
+
+      if (confirmation.is_confirmed) {
+        return false;
+      }
+
+      return await this.userConfirmationsDao.confirmConfirmation(confirmationId, connection);
     } catch (error) {
       await connection.query('ROLLBACK');
       throw error;

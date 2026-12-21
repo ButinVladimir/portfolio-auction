@@ -45,5 +45,7 @@ export type User = {
 );
 
 export interface IAuthService {
-  signUp(input: SignUpUserInput): Promise<User>;
+  getUserByEmail(email: string): Promise<User | undefined>;
+  signUp(input: SignUpUserInput): Promise<string>;
+  confirmUser(confirmationId: string): Promise<boolean>;
 }
