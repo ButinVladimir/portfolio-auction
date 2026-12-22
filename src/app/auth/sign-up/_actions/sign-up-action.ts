@@ -21,7 +21,7 @@ export async function signUp(payload: SignUpFormSchema): Promise<SignUpFormRespo
 
   try {
     const authService: IAuthService = await container.getAsync(serviceIdentifiers.authService);
-    const existingUser = await authService.getUserByEmail(payload.user_email);
+    const existingUser = await authService.getUserByEmail(validatedFields.data.user_email);
 
     if (existingUser) {
       return {
@@ -31,7 +31,7 @@ export async function signUp(payload: SignUpFormSchema): Promise<SignUpFormRespo
       };
     }
 
-    confirmationId = await authService.signUp(payload);
+    confirmationId = await authService.signUp(validatedFields.data);
   } catch (error) {
     console.error(error);
 

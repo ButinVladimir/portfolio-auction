@@ -14,7 +14,7 @@ export default async function Page(props: AuthSignUpCompletedPageProps) {
   const searchParams = await props?.searchParams;
 
   if (!searchParams?.confirmation_id) {
-    return <p className="text-md">Page URL is not correct</p>;
+    return <p className="text-md mb-1 mt-0">Page URL is not correct</p>;
   }
 
   const query = new URLSearchParams(searchParams);

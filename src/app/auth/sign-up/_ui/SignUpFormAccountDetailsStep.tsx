@@ -111,7 +111,7 @@ export default function SignUpFormAccountDetailsStep(props: SignUpFormAccountDet
           disabled={!form.formState.isValid || form.formState.isSubmitting}
           className="flex justify-center items-center rounded-sm bg-blue-500 text-white py-2 px-4 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed text-md"
         >
-          {form.formState.isSubmitting ? <Loader /> : 'Sign Up'}
+          {form.formState.isSubmitting ? <Loader /> : 'Sign up'}
         </button>
       </div>
     </form>

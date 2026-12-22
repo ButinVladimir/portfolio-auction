@@ -11,10 +11,10 @@ import {
   SignUpSelectAccountTypeFormInputSchema,
 } from '../_lib/definitions';
 import { AccountType } from '@/backend/definitions';
-import SignUpFormSelectAccountTypeStep from './sign-up-form-select-account-type-step';
-import SignUpFormIndividualDetailsStep from './sign-up-form-individual-details-step';
-import SignUpFormLegalEntityDetailsStep from './sign-up-form-legal-entity-details-step';
-import SignUpFormAccountDetailsStep from './sign-up-form-account-details-step';
+import SignUpFormSelectAccountTypeStep from './SignUpFormSelectAccountTypeStep';
+import SignUpFormIndividualDetailsStep from './SignUpFormIndividualDetailsStep';
+import SignUpFormLegalEntityDetailsStep from './SignUpFormLegalEntityDetailsStep';
+import SignUpFormAccountDetailsStep from './SignUpFormAccountDetailsStep';
 import { signUp } from '../_actions/sign-up-action';
 
 export default function SignUpForm() {

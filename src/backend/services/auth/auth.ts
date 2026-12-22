@@ -1,13 +1,20 @@
 import { inject, injectable } from 'inversify';
 import { Pool } from 'pg';
 import moment from 'moment';
-import { User, IAuthService, SignUpUserCompleteInput } from './definitions';
+import {
+  User,
+  IAuthService,
+  SignUpUserCompleteInput,
+  ResetPasswordRequest,
+  SignInUserInput,
+} from './definitions';
 import serviceIdentifiers from '@/backend/identifiers';
 import { AddUserInput, UserTableRow, type IUsersDao } from '@/backend/dao/users';
 import { AccountType } from '@/backend/definitions';
 import { type IIndividualsDao } from '@/backend/dao/individuals';
 import { type ILegalEntitiesDao } from '@/backend/dao/legal-entities';
 import { type IUserConfirmationsDao } from '@/backend/dao/user-confirmations/definitions';
+import { type IResetPasswordRequestsDao } from '@/backend/dao/reset-password-requests';
 
 @injectable()
 export default class AuthService implements IAuthService {
@@ -22,6 +29,9 @@ export default class AuthService implements IAuthService {
 
   @inject(serviceIdentifiers.userConfirmationsDao)
   private readonly userConfirmationsDao!: IUserConfirmationsDao;
+
+  @inject(serviceIdentifiers.resetPasswordRequestsDao)
+  private readonly resetPasswordRequestsDao!: IResetPasswordRequestsDao;
 
   @inject(serviceIdentifiers.postgresClient)
   private readonly postgresClient!: Pool;
@@ -121,7 +131,7 @@ export default class AuthService implements IAuthService {
       const confirmationId = await this.userConfirmationsDao.addUserConfirmation(
         {
           user_id: userRow.id,
-          expiration_date: moment().add(1, 'days').toDate(),
+          expiration_date: moment().add(1, 'day').toDate(),
         },
         connection
       );
@@ -159,7 +169,131 @@ export default class AuthService implements IAuthService {
         return false;
       }
 
-      return await this.userConfirmationsDao.confirmConfirmation(confirmationId, connection);
+      const result = await this.userConfirmationsDao.confirmConfirmation(
+        confirmationId,
+        connection
+      );
+      await connection.query('COMMIT');
+
+      return result;
+    } catch (error) {
+      await connection.query('ROLLBACK');
+      throw error;
+    } finally {
+      connection.release();
+    }
+  }
+
+  async requestPasswordReset(userId: string): Promise<string> {
+    const connection = await this.postgresClient.connect();
+    await connection.query('BEGIN');
+
+    try {
+      const latestActiveRequestId =
+        await this.resetPasswordRequestsDao.getLatestActiveResetPasswordRequestIdByUserId(
+          userId,
+          connection
+        );
+
+      if (latestActiveRequestId) {
+        return latestActiveRequestId;
+      }
+
+      const expirationDate = moment().add(1, 'day').toDate();
+      const newRequestId = await this.resetPasswordRequestsDao.addResetPasswordRequest(
+        {
+          user_id: userId,
+          expiration_date: expirationDate,
+        },
+        connection
+      );
+      await connection.query('COMMIT');
+
+      return newRequestId;
+    } catch (error) {
+      await connection.query('ROLLBACK');
+      throw error;
+    } finally {
+      connection.release();
+    }
+  }
+
+  async getResetPasswordRequestById(id: string): Promise<ResetPasswordRequest | undefined> {
+    const connection = await this.postgresClient.connect();
+    await connection.query('BEGIN');
+
+    try {
+      const requestRow = await this.resetPasswordRequestsDao.getResetPasswordRequestById(
+        id,
+        connection
+      );
+
+      if (!requestRow || moment().isAfter(requestRow.expiration_date) || requestRow.is_used) {
+        return undefined;
+      }
+
+      await connection.query('COMMIT');
+
+      return {
+        id: requestRow.id,
+        userId: requestRow.user_id,
+        expirationDate: requestRow.expiration_date,
+        isUsed: requestRow.is_used,
+      };
+    } catch (error) {
+      await connection.query('ROLLBACK');
+      throw error;
+    } finally {
+      connection.release();
+    }
+  }
+
+  async changePassword(request: ResetPasswordRequest, newPassword: string): Promise<boolean> {
+    const connection = await this.postgresClient.connect();
+    await connection.query('BEGIN');
+
+    try {
+      let result = await this.resetPasswordRequestsDao.markRequestAsUsed(request.id, connection);
+
+      if (result) {
+        result &&= await this.usersDao.updateUserPassword(request.userId, newPassword, connection);
+      }
+
+      await connection.query('COMMIT');
+
+      return result;
+    } catch (error) {
+      await connection.query('ROLLBACK');
+      throw error;
+    } finally {
+      connection.release();
+    }
+  }
+
+  async signIn(input: SignInUserInput): Promise<User | undefined> {
+    const connection = await this.postgresClient.connect();
+    await connection.query('BEGIN');
+
+    try {
+      const user = await this.usersDao.getUserByEmail(input.email, connection);
+
+      if (!user || user.is_deleted || user.password !== input.password) {
+        return;
+      }
+
+      const hasConfirmation = await this.userConfirmationsDao.hasValidConfirmationByUserId(
+        user.id,
+        connection
+      );
+
+      if (!hasConfirmation) {
+        return;
+      }
+
+      await this.usersDao.updateSignedInAtById(user.id, connection);
+      await connection.query('COMMIT');
+
+      return AuthService.mapRowToUser(user);
     } catch (error) {
       await connection.query('ROLLBACK');
       throw error;

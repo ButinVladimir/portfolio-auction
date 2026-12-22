@@ -39,4 +39,6 @@ export interface IUsersDao {
   getUserById(id: string, connection: PoolClient): Promise<UserTableRow | undefined>;
   getUserByEmail(email: string, connection: PoolClient): Promise<UserTableRow | undefined>;
   deleteUserById(id: string, connection: PoolClient): Promise<void>;
+  updateUserPassword(id: string, password: string, connection: PoolClient): Promise<boolean>;
+  updateSignedInAtById(id: string, connection: PoolClient): Promise<void>;
 }

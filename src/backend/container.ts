@@ -8,6 +8,7 @@ import { IAuthService, AuthService } from './services/auth';
 import { IIndividualsDao, IndividualsDao } from './dao/individuals';
 import { ILegalEntitiesDao, LegalEntitiesDao } from './dao/legal-entities';
 import { IUserConfirmationsDao, UserConfirmationsDao } from './dao/user-confirmations';
+import { IResetPasswordRequestsDao, ResetPasswordRequestsDao } from './dao/reset-password-requests';
 
 const container = new Container();
 
@@ -38,6 +39,12 @@ container
 container
   .bind<IUserConfirmationsDao>(serviceIdentifiers.userConfirmationsDao)
   .to(UserConfirmationsDao)
+  .inSingletonScope()
+  .whenDefault();
+
+container
+  .bind<IResetPasswordRequestsDao>(serviceIdentifiers.resetPasswordRequestsDao)
+  .to(ResetPasswordRequestsDao)
   .inSingletonScope()
   .whenDefault();
 

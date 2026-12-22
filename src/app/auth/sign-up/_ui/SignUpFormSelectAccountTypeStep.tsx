@@ -2,13 +2,13 @@
 
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
+import Link from 'next/link';
 import { AccountType } from '@/backend/definitions';
 import {
   SignUpSelectAccountTypeFormInputSchema,
   SignUpSelectAccountTypeFormSchema,
   signUpSelectAccountTypeFormSchema,
 } from '../_lib/definitions';
-import Link from 'next/link';
 
 interface SignUpFormSelectAccountTypeStepProps {
   defaultValues: SignUpSelectAccountTypeFormInputSchema;
@@ -55,8 +55,8 @@ export default function SignUpFormSelectAccountTypeStep(
       </fieldset>
 
       <div className="flex flex-row gap-4 justify-end items-center mt-2">
-        <Link href="/login" className="text-blue-500 underline cursor-pointer text-md">
-          Login
+        <Link href="/auth/sign-in" className="text-blue-500 underline cursor-pointer text-md">
+          Sign in
         </Link>
 
         <button

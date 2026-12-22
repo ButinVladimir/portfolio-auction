@@ -9,7 +9,7 @@ export default class LegalEntitiesDao implements ILegalEntitiesDao {
     connection: PoolClient
   ): Promise<LegalEntityTableRow> {
     const result = await connection.query(
-      'INSERT INTO legal_entities (name, identification_number, address, contact_email, contact_phone) VALUES ($1, $2, $3, $4, $5) RETURNING id',
+      'INSERT INTO legal_entities (name, identification_number, address, contact_email, contact_phone) VALUES ($1, $2, $3, $4, $5) RETURNING *',
       [
         input.name,
         input.identification_number,
@@ -19,10 +19,7 @@ export default class LegalEntitiesDao implements ILegalEntitiesDao {
       ]
     );
 
-    const id = result.rows[0].id;
-    const user = (await this.getLegalEntityById(id, connection)) as LegalEntityTableRow;
-
-    return user;
+    return result.rows[0] as LegalEntityTableRow;
   }
 
   async getLegalEntityById(

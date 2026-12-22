@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import SignUpForm from './_ui/sign-up-form';
+import SignUpForm from './_ui/SignUpForm';
 
 export const metadata: Metadata = {
   title: 'Sign Up',

@@ -27,6 +27,11 @@ type SignUpUserInput = {
 export type SignUpUserCompleteInput = SignUpUserInput &
   (SignUpInvidualInput | SignUpLegalEntityInput);
 
+export type SignInUserInput = {
+  email: string;
+  password: string;
+};
+
 export type User = {
   id: string;
   email: string;
@@ -44,8 +49,19 @@ export type User = {
     }
 );
 
+export type ResetPasswordRequest = {
+  id: string;
+  userId: string;
+  expirationDate: Date;
+  isUsed: boolean;
+};
+
 export interface IAuthService {
   getUserByEmail(email: string): Promise<User | undefined>;
-  signUp(input: SignUpUserInput): Promise<string>;
+  signUp(input: SignUpUserCompleteInput): Promise<string>;
+  signIn(input: SignInUserInput): Promise<User | undefined>;
   confirmUser(confirmationId: string): Promise<boolean>;
+  requestPasswordReset(userId: string): Promise<string>;
+  getResetPasswordRequestById(id: string): Promise<ResetPasswordRequest | undefined>;
+  changePassword(request: ResetPasswordRequest, newPassword: string): Promise<boolean>;
 }

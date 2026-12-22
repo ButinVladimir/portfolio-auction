@@ -20,10 +20,7 @@ export default class IndividualsDao implements IIndividualsDao {
       ]
     );
 
-    const id = result.rows[0].id;
-    const user = (await this.getIndividualById(id, connection)) as IndividualTableRow;
-
-    return user;
+    return result.rows[0] as IndividualTableRow;
   }
 
   async getIndividualById(

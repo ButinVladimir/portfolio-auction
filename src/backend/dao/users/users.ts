@@ -38,4 +38,17 @@ export default class UsersDao implements IUsersDao {
   async deleteUserById(id: string, connection: PoolClient): Promise<void> {
     await connection.query('UPDATE users SET is_deleted=TRUE WHERE id=$1', [id]);
   }
+
+  async updateUserPassword(id: string, password: string, connection: PoolClient): Promise<boolean> {
+    const result = await connection.query('UPDATE users SET password=$1 WHERE id=$2', [
+      password,
+      id,
+    ]);
+
+    return result.rowCount! > 0;
+  }
+
+  async updateSignedInAtById(id: string, connection: PoolClient): Promise<void> {
+    await connection.query('UPDATE users SET signed_in_at=NOW() WHERE id=$1', [id]);
+  }
 }

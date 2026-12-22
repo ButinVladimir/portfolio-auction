@@ -39,4 +39,13 @@ export default class UserConfirmationsDao implements IUserConfirmationsDao {
 
     return result.rowCount! > 0;
   }
+
+  async hasValidConfirmationByUserId(userId: string, connection: PoolClient): Promise<boolean> {
+    const result = await connection.query(
+      'SELECT id FROM user_confirmations WHERE user_id=$1 AND is_confirmed=TRUE LIMIT 1',
+      [userId]
+    );
+
+    return result.rowCount! > 0;
+  }
 }

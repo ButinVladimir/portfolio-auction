@@ -4,6 +4,7 @@ const serviceIdentifiers = {
   legalEntitiesDao: Symbol('legalEntitiesDao'),
   usersDao: Symbol('usersDao'),
   userConfirmationsDao: Symbol('userConfirmationsDao'),
+  resetPasswordRequestsDao: Symbol('resetPasswordRequestsDao'),
   authService: Symbol('authService'),
 };
 

@@ -16,4 +16,5 @@ export interface IUserConfirmationsDao {
     connection: PoolClient
   ): Promise<UserConfirmationsTableRow | undefined>;
   confirmConfirmation(id: string, connection: PoolClient): Promise<boolean>;
+  hasValidConfirmationByUserId(userId: string, connection: PoolClient): Promise<boolean>;
 }

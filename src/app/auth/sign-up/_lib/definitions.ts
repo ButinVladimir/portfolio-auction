@@ -47,7 +47,7 @@ export type SignUpLegalEntityDetailsFormSchema = z.infer<typeof signUpLegalEntit
 
 export const signUpAccountDetailsFormSchema = z
   .object({
-    user_email: z.string('Email is incorrect').max(50),
+    user_email: z.email('Email is incorrect').max(50),
     password: z.string('Password is incorrect').min(1).max(50),
     confirm_password: z.string(),
   })
