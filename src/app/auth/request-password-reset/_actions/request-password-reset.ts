@@ -11,7 +11,7 @@ import {
   requestPasswordResetFormSchema,
 } from '../_lib/definitions';
 
-export async function requestPasswordReset(
+export async function requestPasswordChange(
   payload: RequestPasswordResetFormSchema
 ): Promise<RequestPasswordResetFormSchemaResponse> {
   const validatedFields = requestPasswordResetFormSchema.safeParse(payload);
@@ -23,22 +23,12 @@ export async function requestPasswordReset(
     };
   }
 
-  let requestId: string;
   const email = validatedFields.data.email;
 
   try {
     const authService: IAuthService = await container.getAsync(serviceIdentifiers.authService);
-    const existingUser = await authService.getUserByEmail(email);
 
-    if (!existingUser) {
-      return {
-        errors: {
-          email: ['An user with selected email does not exists'],
-        },
-      };
-    }
-
-    requestId = await authService.requestPasswordReset(existingUser.id);
+    await authService.requestPasswordReset(email);
   } catch (error) {
     console.error(error);
 
@@ -48,9 +38,5 @@ export async function requestPasswordReset(
     };
   }
 
-  const query = new URLSearchParams({
-    request_id: requestId,
-  });
-
-  redirect(`/auth/request-password-reset/completed?${query.toString()}`, RedirectType.replace);
+  redirect(`/auth/request-password-reset/completed`, RedirectType.replace);
 }

@@ -2,6 +2,7 @@ import { PoolClient } from 'pg';
 
 export interface IndividualTableRow {
   id: string;
+  user_id: string;
   first_name: string;
   last_name: string;
   identification_number: string;
@@ -12,7 +13,7 @@ export interface IndividualTableRow {
 
 export type AddIndividualInput = Omit<IndividualTableRow, 'id'>;
 
-export interface IIndividualsDao {
+export interface IIndividualDao {
   addIndividual(input: AddIndividualInput, connection: PoolClient): Promise<IndividualTableRow>;
   getIndividualById(id: string, connection: PoolClient): Promise<IndividualTableRow | undefined>;
 }

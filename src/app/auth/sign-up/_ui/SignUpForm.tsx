@@ -10,7 +10,7 @@ import {
   SignUpLegalEntityDetailsFormSchema,
   SignUpSelectAccountTypeFormInputSchema,
 } from '../_lib/definitions';
-import { AccountType } from '@/backend/definitions';
+import { UserType } from '@/backend/definitions';
 import SignUpFormSelectAccountTypeStep from './SignUpFormSelectAccountTypeStep';
 import SignUpFormIndividualDetailsStep from './SignUpFormIndividualDetailsStep';
 import SignUpFormLegalEntityDetailsStep from './SignUpFormLegalEntityDetailsStep';
@@ -88,16 +88,16 @@ export default function SignUpForm() {
 
     let formData: SignUpFormSchema;
 
-    if (selectAccountTypeStepValues.account_type === AccountType.individual) {
+    if (selectAccountTypeStepValues.account_type === UserType.individual) {
       formData = {
         ...data,
-        account_type: AccountType.individual,
+        account_type: UserType.individual,
         ...individualDetailsStepValues,
       };
     } else {
       formData = {
         ...data,
-        account_type: AccountType.legalEntity,
+        account_type: UserType.legalEntity,
         ...legalEntityDetailsStepValues,
       };
     }
@@ -119,7 +119,7 @@ export default function SignUpForm() {
       <Activity
         mode={
           step === SignUpFormSteps.profileDetails &&
-          selectAccountTypeStepValues.account_type === AccountType.individual
+          selectAccountTypeStepValues.account_type === UserType.individual
             ? 'visible'
             : 'hidden'
         }
@@ -134,7 +134,7 @@ export default function SignUpForm() {
       <Activity
         mode={
           step === SignUpFormSteps.profileDetails &&
-          selectAccountTypeStepValues.account_type === AccountType.legalEntity
+          selectAccountTypeStepValues.account_type === UserType.legalEntity
             ? 'visible'
             : 'hidden'
         }

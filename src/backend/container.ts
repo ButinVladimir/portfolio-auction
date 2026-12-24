@@ -3,12 +3,10 @@ import { Container } from 'inversify';
 import { Pool } from 'pg';
 import serviceIdentifiers from './identifiers';
 import { makePostgresClient } from './clients/postgres';
-import { UsersDao, IUsersDao } from './dao/users';
 import { IAuthService, AuthService } from './services/auth';
-import { IIndividualsDao, IndividualsDao } from './dao/individuals';
-import { ILegalEntitiesDao, LegalEntitiesDao } from './dao/legal-entities';
-import { IUserConfirmationsDao, UserConfirmationsDao } from './dao/user-confirmations';
-import { IResetPasswordRequestsDao, ResetPasswordRequestsDao } from './dao/reset-password-requests';
+import { IIndividualDao, IndividualDao } from './dao/individual';
+import { ILegalEntityDao, LegalEntityDao } from './dao/legal-entity';
+import { makeAuthConfig } from './clients/auth-config';
 
 const container = new Container();
 
@@ -19,32 +17,20 @@ container
   .whenDefault();
 
 container
-  .bind<IIndividualsDao>(serviceIdentifiers.individualsDao)
-  .to(IndividualsDao)
+  .bind<ReturnType<typeof makeAuthConfig>>(serviceIdentifiers.authConfig)
+  .toResolvedValue(makeAuthConfig, [serviceIdentifiers.postgresClient])
   .inSingletonScope()
   .whenDefault();
 
 container
-  .bind<ILegalEntitiesDao>(serviceIdentifiers.legalEntitiesDao)
-  .to(LegalEntitiesDao)
+  .bind<IIndividualDao>(serviceIdentifiers.individualDao)
+  .to(IndividualDao)
   .inSingletonScope()
   .whenDefault();
 
 container
-  .bind<IUsersDao>(serviceIdentifiers.usersDao)
-  .to(UsersDao)
-  .inSingletonScope()
-  .whenDefault();
-
-container
-  .bind<IUserConfirmationsDao>(serviceIdentifiers.userConfirmationsDao)
-  .to(UserConfirmationsDao)
-  .inSingletonScope()
-  .whenDefault();
-
-container
-  .bind<IResetPasswordRequestsDao>(serviceIdentifiers.resetPasswordRequestsDao)
-  .to(ResetPasswordRequestsDao)
+  .bind<ILegalEntityDao>(serviceIdentifiers.legalEntityDao)
+  .to(LegalEntityDao)
   .inSingletonScope()
   .whenDefault();
 

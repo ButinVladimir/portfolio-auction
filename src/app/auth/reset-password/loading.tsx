@@ -1,3 +1,3 @@
 export default function Loading() {
-  return <span className="text-md">Preparing password reset form...</span>;
+  return <span className="text-md">Preparing password change form...</span>;
 }

@@ -17,21 +17,10 @@ export async function signUp(payload: SignUpFormSchema): Promise<SignUpFormRespo
     };
   }
 
-  let confirmationId: string;
-
   try {
     const authService: IAuthService = await container.getAsync(serviceIdentifiers.authService);
-    const existingUser = await authService.getUserByEmail(validatedFields.data.user_email);
 
-    if (existingUser) {
-      return {
-        errors: {
-          user_email: ['An user with selected email already exists'],
-        },
-      };
-    }
-
-    confirmationId = await authService.signUp(validatedFields.data);
+    await authService.signUp(validatedFields.data);
   } catch (error) {
     console.error(error);
 
@@ -41,9 +30,5 @@ export async function signUp(payload: SignUpFormSchema): Promise<SignUpFormRespo
     };
   }
 
-  const query = new URLSearchParams({
-    confirmation_id: confirmationId,
-  });
-
-  redirect(`/auth/sign-up/completed?${query.toString()}`, RedirectType.replace);
+  redirect(`/auth/sign-up/completed`, RedirectType.replace);
 }

@@ -8,7 +8,7 @@ import {
   RequestPasswordResetFormSchema,
   requestPasswordResetFormSchema,
 } from '../_lib/definitions';
-import { requestPasswordReset } from '../_actions/request-password-reset';
+import { requestPasswordChange } from '../_actions/request-password-reset';
 
 export default function RequestPasswordResetForm() {
   const form = useForm<RequestPasswordResetFormSchema>({
@@ -22,7 +22,7 @@ export default function RequestPasswordResetForm() {
   const errors = form.formState.errors;
 
   const handleSubmit = form.handleSubmit(async (data) => {
-    const result = await requestPasswordReset(data);
+    const result = await requestPasswordChange(data);
 
     if (result.message) {
       form.setError('root', { message: result.message });
@@ -44,7 +44,7 @@ export default function RequestPasswordResetForm() {
 
   return (
     <form className="contents" onSubmit={handleSubmit} noValidate>
-      <h3 className="text-2xl text-gray-950 mb-2">Request password reset</h3>
+      <h3 className="text-2xl text-gray-950 mb-2">Request password change</h3>
       <fieldset className="flex flex-col gap-1">
         <div className="flex flex-col gap-0.5">
           <label className="text-sm text-gray-700" htmlFor="user-email">
@@ -72,7 +72,7 @@ export default function RequestPasswordResetForm() {
           disabled={!form.formState.isValid || form.formState.isSubmitting}
           className="flex justify-center items-center rounded-sm bg-blue-500 text-white py-2 px-4 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed text-md"
         >
-          {form.formState.isSubmitting ? <Loader /> : 'Request password reset'}
+          {form.formState.isSubmitting ? <Loader /> : 'Request password change'}
         </button>
       </div>
     </form>

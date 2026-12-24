@@ -6,28 +6,15 @@ export const metadata: Metadata = {
   description: 'Sign up completed message',
 };
 
-interface AuthSignUpCompletedPageProps {
-  searchParams?: Promise<{ confirmation_id?: string }>;
-}
-
-export default async function Page(props: AuthSignUpCompletedPageProps) {
-  const searchParams = await props?.searchParams;
-
-  if (!searchParams?.confirmation_id) {
-    return <p className="text-md mb-1 mt-0">Page URL is not correct</p>;
-  }
-
-  const query = new URLSearchParams(searchParams);
-  const url = `${process.env.BASE_URL!}/auth/confirm?${query}`;
-
+export default async function Page() {
   return (
     <>
       <p className="text-md mb-1 mt-0">
-        Your account has been created. To confirm that you have created your account, please click
-        link below or copy it into your browser address bar:
+        Your account has been created. To confirm that you have created your account, please visit
+        the link from email.
       </p>
-      <Link className="text-blue-500 underline cursor-pointer text-md" href={url}>
-        {url}
+      <Link href="/auth/sign-in" className="text-blue-500 underline cursor-pointer text-md">
+        Sign in
       </Link>
     </>
   );

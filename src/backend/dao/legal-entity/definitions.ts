@@ -2,6 +2,7 @@ import { PoolClient } from 'pg';
 
 export interface LegalEntityTableRow {
   id: string;
+  user_id: string;
   name: string;
   identification_number: string;
   address: string;
@@ -11,7 +12,7 @@ export interface LegalEntityTableRow {
 
 export type AddLegalEntityInput = Omit<LegalEntityTableRow, 'id'>;
 
-export interface ILegalEntitiesDao {
+export interface ILegalEntityDao {
   addLegalEntity(input: AddLegalEntityInput, connection: PoolClient): Promise<LegalEntityTableRow>;
   getLegalEntityById(id: string, connection: PoolClient): Promise<LegalEntityTableRow | undefined>;
 }

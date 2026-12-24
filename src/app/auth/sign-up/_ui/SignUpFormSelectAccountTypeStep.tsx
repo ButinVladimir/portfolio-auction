@@ -3,7 +3,7 @@
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import Link from 'next/link';
-import { AccountType } from '@/backend/definitions';
+import { UserType } from '@/backend/definitions';
 import {
   SignUpSelectAccountTypeFormInputSchema,
   SignUpSelectAccountTypeFormSchema,
@@ -36,7 +36,7 @@ export default function SignUpFormSelectAccountTypeStep(
           <input
             className="mr-2"
             type="radio"
-            value={AccountType.individual}
+            value={UserType.individual}
             {...form.register('account_type')}
           />
           Individual
@@ -46,7 +46,7 @@ export default function SignUpFormSelectAccountTypeStep(
           <input
             className="mr-2"
             type="radio"
-            value={AccountType.legalEntity}
+            value={UserType.legalEntity}
             {...form.register('account_type')}
           />
           Legal entity

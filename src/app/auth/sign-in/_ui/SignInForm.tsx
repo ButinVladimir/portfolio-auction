@@ -4,8 +4,8 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import Link from 'next/link';
 import Loader from '@/app/ui/loader';
+import authClient from '@/app/_lib/auth-client';
 import { SignInFormSchema, signInFormSchema } from '../_lib/definitions';
-import { signIn } from '../_actions/sign-in';
 
 export default function SignInForm() {
   const form = useForm<SignInFormSchema>({
@@ -20,23 +20,15 @@ export default function SignInForm() {
   const errors = form.formState.errors;
 
   const handleSubmit = form.handleSubmit(async (data) => {
-    const result = await signIn(data);
+    const signInResult = await authClient.signIn.email({
+      email: data.email,
+      password: data.password,
+      callbackURL: '/welcome',
+      rememberMe: true,
+    });
 
-    if (result.message) {
-      form.setError('root', { message: result.message });
-    }
-
-    if (result.errors) {
-      for (const [field, messages] of Object.entries(result.errors)) {
-        if (!messages || messages.length === 0) {
-          continue;
-        }
-
-        form.setError(field as keyof SignInFormSchema, {
-          type: 'value',
-          message: messages[0],
-        });
-      }
+    if (signInResult.error?.message) {
+      form.setError('root', { message: signInResult.error.message });
     }
   });
 

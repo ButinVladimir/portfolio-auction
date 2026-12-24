@@ -1,8 +1,8 @@
 import { z } from 'zod';
 
-export const resetPasswordFormSchema = z
+export const changePasswordFormSchema = z
   .object({
-    password: z.string('Password is incorrect').min(1).max(50),
+    password: z.string('Password is incorrect').min(6).max(50),
     confirm_password: z.string(),
   })
   .refine(
@@ -15,11 +15,11 @@ export const resetPasswordFormSchema = z
     }
   );
 
-export type ResetPasswordFormSchema = z.infer<typeof resetPasswordFormSchema>;
+export type ChangePasswordFormSchema = z.infer<typeof changePasswordFormSchema>;
 
-export type ResetPasswordFormSchemaResponse = {
+export type ChangePasswordFormSchemaResponse = {
   message?: string;
   errors?: {
-    [key in keyof ResetPasswordFormSchema]?: string[];
+    [key in keyof ChangePasswordFormSchema]?: string[];
   };
 };

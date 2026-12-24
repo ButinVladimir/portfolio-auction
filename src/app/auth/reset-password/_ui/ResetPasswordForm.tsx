@@ -3,19 +3,21 @@
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
+import authClient from '@/app/_lib/auth-client';
 import Loader from '@/app/ui/loader';
-import { ResetPasswordFormSchema, resetPasswordFormSchema } from '../_lib/definitions';
-import { resetPassword } from '../_actions/reset-password';
+import { ChangePasswordFormSchema, changePasswordFormSchema } from '../_lib/definitions';
 
-interface IResetPasswordFormProps {
-  requestId: string;
+interface IChangePasswordFormProps {
+  token: string;
 }
 
-export default function ResetPasswordForm(props: IResetPasswordFormProps) {
-  const { requestId } = props;
+export default function ChangePasswordForm(props: IChangePasswordFormProps) {
+  const { push } = useRouter();
+  const { token } = props;
 
-  const form = useForm<ResetPasswordFormSchema>({
-    resolver: zodResolver(resetPasswordFormSchema),
+  const form = useForm<ChangePasswordFormSchema>({
+    resolver: zodResolver(changePasswordFormSchema),
     mode: 'onTouched',
     defaultValues: {
       password: '',
@@ -26,23 +28,18 @@ export default function ResetPasswordForm(props: IResetPasswordFormProps) {
   const errors = form.formState.errors;
 
   const handleSubmit = form.handleSubmit(async (data) => {
-    const result = await resetPassword(requestId, data);
+    const signInResult = await authClient.resetPassword({
+      token,
+      newPassword: data.password,
+      fetchOptions: {
+        onSuccess: () => {
+          push('/auth/reset-password/completed');
+        },
+      },
+    });
 
-    if (result.message) {
-      form.setError('root', { message: result.message });
-    }
-
-    if (result.errors) {
-      for (const [field, messages] of Object.entries(result.errors)) {
-        if (!messages || messages.length === 0) {
-          continue;
-        }
-
-        form.setError(field as keyof ResetPasswordFormSchema, {
-          type: 'value',
-          message: messages[0],
-        });
-      }
+    if (signInResult.error?.message) {
+      form.setError('root', { message: signInResult.error.message });
     }
   });
 

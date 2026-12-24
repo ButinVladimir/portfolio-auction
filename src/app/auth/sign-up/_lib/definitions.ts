@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { AccountType } from '@/backend/definitions';
+import { UserType } from '@/backend/definitions';
 
 export enum SignUpFormSteps {
   selectAccountType = 'selectAccountType',
@@ -14,7 +14,7 @@ export const signUpFormSteps = [
 ];
 
 export const signUpSelectAccountTypeFormSchema = z.object({
-  account_type: z.enum([AccountType.individual, AccountType.legalEntity], {
+  account_type: z.enum([UserType.individual, UserType.legalEntity], {
     message: 'Account type is incorrect',
   }),
 });
@@ -48,7 +48,7 @@ export type SignUpLegalEntityDetailsFormSchema = z.infer<typeof signUpLegalEntit
 export const signUpAccountDetailsFormSchema = z
   .object({
     user_email: z.email('Email is incorrect').max(50),
-    password: z.string('Password is incorrect').min(1).max(50),
+    password: z.string('Password is incorrect').min(6).max(50),
     confirm_password: z.string(),
   })
   .refine(
@@ -66,10 +66,10 @@ export type SignUpAccountDetailsFormSchema = z.infer<typeof signUpAccountDetails
 export const signUpFormSchema = z
   .discriminatedUnion('account_type', [
     signUpIndividualDetailsFormSchema.extend(
-      z.object({ account_type: z.literal(AccountType.individual) }).shape
+      z.object({ account_type: z.literal(UserType.individual) }).shape
     ),
     signUpLegalEntityDetailsFormSchema.extend(
-      z.object({ account_type: z.literal(AccountType.legalEntity) }).shape
+      z.object({ account_type: z.literal(UserType.legalEntity) }).shape
     ),
   ])
   .and(signUpAccountDetailsFormSchema);

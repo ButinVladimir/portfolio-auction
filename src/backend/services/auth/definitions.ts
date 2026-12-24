@@ -1,7 +1,7 @@
-import { AccountType } from '@/backend/definitions';
+import { UserType } from '@/backend/definitions';
 
 type SignUpInvidualInput = {
-  account_type: AccountType.individual;
+  account_type: UserType.individual;
   first_name: string;
   last_name: string;
   identification_number: string;
@@ -11,7 +11,7 @@ type SignUpInvidualInput = {
 };
 
 type SignUpLegalEntityInput = {
-  account_type: AccountType.legalEntity;
+  account_type: UserType.legalEntity;
   name: string;
   identification_number: string;
   address: string;
@@ -27,29 +27,15 @@ type SignUpUserInput = {
 export type SignUpUserCompleteInput = SignUpUserInput &
   (SignUpInvidualInput | SignUpLegalEntityInput);
 
-export type SignInUserInput = {
-  email: string;
-  password: string;
-};
-
 export type User = {
   id: string;
   email: string;
+  userType: UserType;
   createdAt: Date;
   updatedAt?: Date;
-  signedInAt?: Date;
-} & (
-  | {
-      accountType: AccountType.individual;
-      individualId: string;
-    }
-  | {
-      accountType: AccountType.legalEntity;
-      legalEntityId: string;
-    }
-);
+};
 
-export type ResetPasswordRequest = {
+export type ChangePasswordRequest = {
   id: string;
   userId: string;
   expirationDate: Date;
@@ -57,11 +43,6 @@ export type ResetPasswordRequest = {
 };
 
 export interface IAuthService {
-  getUserByEmail(email: string): Promise<User | undefined>;
-  signUp(input: SignUpUserCompleteInput): Promise<string>;
-  signIn(input: SignInUserInput): Promise<User | undefined>;
-  confirmUser(confirmationId: string): Promise<boolean>;
-  requestPasswordReset(userId: string): Promise<string>;
-  getResetPasswordRequestById(id: string): Promise<ResetPasswordRequest | undefined>;
-  changePassword(request: ResetPasswordRequest, newPassword: string): Promise<boolean>;
+  signUp(input: SignUpUserCompleteInput): Promise<void>;
+  requestPasswordReset(userId: string): Promise<void>;
 }
