@@ -1,6 +1,8 @@
 'use client';
 
 import { Activity, useState } from 'react';
+import { Typography } from '@heroui/react';
+import { useTranslations } from 'next-intl';
 import {
   SignUpAccountDetailsFormSchema,
   SignUpFormSchema,
@@ -18,6 +20,7 @@ import SignUpFormAccountDetailsStep from './SignUpFormAccountDetailsStep';
 import { signUp } from '../_actions/sign-up-action';
 
 export default function SignUpForm() {
+  const t = useTranslations('SignUpPage');
   const [stepIndex, setStepIndex] = useState(0);
   const [selectAccountTypeStepValues, setSelectAccountTypeStepValues] =
     useState<SignUpSelectAccountTypeFormInputSchema>({
@@ -106,8 +109,8 @@ export default function SignUpForm() {
   };
 
   return (
-    <div className="flex flex-col gap-2 w-full rounded-md border border-gray-500 p-4 outline-1 outline-gray-100">
-      <h3 className="text-2xl text-gray-950 mb-2">Sign Up</h3>
+    <div>
+      <Typography type="h3">{t('title')}</Typography>
 
       <Activity mode={step === SignUpFormSteps.selectAccountType ? 'visible' : 'hidden'}>
         <SignUpFormSelectAccountTypeStep

@@ -15,7 +15,7 @@ export const signUpFormSteps = [
 
 export const signUpSelectAccountTypeFormSchema = z.object({
   account_type: z.enum([UserType.individual, UserType.legalEntity], {
-    message: 'Account type is incorrect',
+    message: 'errorIncorrectAccountType',
   }),
 });
 

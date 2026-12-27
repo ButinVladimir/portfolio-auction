@@ -1,8 +1,8 @@
 import { z } from 'zod';
 
 export const signInFormSchema = z.object({
-  email: z.email('Email is incorrect').max(50),
-  password: z.string('Password is incorrect').min(6).max(50),
+  email: z.email('errorIncorrectEmail').max(50),
+  password: z.string('errorIncorrectPassword').min(6).max(50),
 });
 
 export type SignInFormSchema = z.infer<typeof signInFormSchema>;

@@ -1,13 +1,24 @@
 'use client';
 
 import { useForm } from 'react-hook-form';
+import {
+  Form,
+  Fieldset,
+  Label,
+  Input,
+  FieldError,
+  Button,
+  TextField,
+  toast,
+  Spinner,
+} from '@heroui/react';
 import { zodResolver } from '@hookform/resolvers/zod';
 import {
   signUpAccountDetailsFormSchema,
   SignUpAccountDetailsFormSchema,
   SignUpFormResponse,
 } from '../_lib/definitions';
-import Loader from '@/app/ui/loader';
+import Loader from '@/app/_ui/loader';
 
 interface SignUpFormAccountDetailsStepProps {
   defaultValues: SignUpAccountDetailsFormSchema;

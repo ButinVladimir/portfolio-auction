@@ -1,1 +1,12 @@
 @import 'tailwindcss';
+@import '@heroui/styles';
+
+/* :root {
+  --background: white;
+  --foreground: black;
+}
+
+[data-theme='dark'] {
+  --background: black;
+  --foreground: white;
+} */

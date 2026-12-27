@@ -1,9 +1,25 @@
 'use client';
 
-import { useForm } from 'react-hook-form';
+import { Controller, useForm } from 'react-hook-form';
+import { useTranslations } from 'next-intl';
+import {
+  Form,
+  Fieldset,
+  Label,
+  Input,
+  FieldError,
+  Button,
+  TextField,
+  toast,
+  Spinner,
+  RadioGroup,
+  Radio,
+  Description,
+} from '@heroui/react';
 import { zodResolver } from '@hookform/resolvers/zod';
 import Link from 'next/link';
 import { UserType } from '@/backend/definitions';
+import { useRouter } from 'next/navigation';
 import {
   SignUpSelectAccountTypeFormInputSchema,
   SignUpSelectAccountTypeFormSchema,
@@ -20,53 +36,74 @@ export default function SignUpFormSelectAccountTypeStep(
 ) {
   const { defaultValues, onSubmit } = props;
 
+  const t = useTranslations('SignUpPage');
   const form = useForm<SignUpSelectAccountTypeFormSchema>({
     resolver: zodResolver(signUpSelectAccountTypeFormSchema),
     mode: 'onTouched',
     defaultValues,
   });
+  const router = useRouter();
 
   const errors = form.formState.errors;
 
+  const handleSignIn = () => {
+    router.push('/auth/sign-in');
+  };
+
   return (
-    <form className="contents" onSubmit={form.handleSubmit(onSubmit)} noValidate>
-      <h4 className="text-xl text-gray-950 mb-2">Select an account type</h4>
-      <fieldset className="flex flex-col gap-0.5">
-        <label className="text-md text-gray-700 flex flex-row items-center">
-          <input
-            className="mr-2"
-            type="radio"
-            value={UserType.individual}
-            {...form.register('account_type')}
-          />
-          Individual
-        </label>
+    <Form className="contents" onSubmit={form.handleSubmit(onSubmit)}>
+      <Fieldset>
+        <Fieldset.Legend>{t('selectAnAccountType')}</Fieldset.Legend>
 
-        <label className="text-md text-gray-700 flex flex-row items-center">
-          <input
-            className="mr-2"
-            type="radio"
-            value={UserType.legalEntity}
-            {...form.register('account_type')}
+        <Fieldset.Group>
+          <Controller
+            control={form.control}
+            name="account_type"
+            render={({ field }) => (
+              <RadioGroup
+                ref={field.ref}
+                name={field.name}
+                value={field.value}
+                onChange={field.onChange}
+                onBlur={field.onBlur}
+              >
+                <Radio value={UserType.individual}>
+                  <Radio.Content>
+                    <Radio.Control>
+                      <Radio.Indicator />
+                    </Radio.Control>
+                    {t('individual')}
+                  </Radio.Content>
+                </Radio>
+
+                <Radio value={UserType.legalEntity}>
+                  <Radio.Content>
+                    <Radio.Control>
+                      <Radio.Indicator />
+                    </Radio.Control>
+                    {t('legalEntity')}
+                  </Radio.Content>
+                </Radio>
+              </RadioGroup>
+            )}
           />
-          Legal entity
-        </label>
+        </Fieldset.Group>
+
+        <Fieldset.Actions>
+          <Button type="button" variant="outline" onClick={handleSignIn}>
+            {t('signIn')}
+          </Button>
+
+          <Button
+            type="submit"
+            variant="primary"
+            isDisabled={!form.formState.isValid || form.formState.isSubmitting}
+          >
+            {t('next')}
+          </Button>
+        </Fieldset.Actions>
         <p className="text-xs text-red-600">{errors.account_type?.message}</p>
-      </fieldset>
-
-      <div className="flex flex-row gap-4 justify-end items-center mt-2">
-        <Link href="/auth/sign-in" className="text-blue-500 underline cursor-pointer text-md">
-          Sign in
-        </Link>
-
-        <button
-          type="submit"
-          disabled={!form.formState.isValid}
-          className="flex justify-center items-center rounded-sm bg-blue-500 text-white py-2 px-4 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed text-md"
-        >
-          Next
-        </button>
-      </div>
-    </form>
+      </Fieldset>
+    </Form>
   );
 }

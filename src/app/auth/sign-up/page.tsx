@@ -6,6 +6,8 @@ export const metadata: Metadata = {
   description: 'Sign up form',
 };
 
+export const instant = false;
+
 export default function Page() {
   return <SignUpForm />;
 }

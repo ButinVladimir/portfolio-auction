@@ -3,7 +3,7 @@
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import Link from 'next/link';
-import Loader from '@/app/ui/loader';
+import Loader from '@/app/_ui/loader';
 import {
   RequestPasswordResetFormSchema,
   requestPasswordResetFormSchema,

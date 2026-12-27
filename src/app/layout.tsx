@@ -1,5 +1,8 @@
 import type { Metadata } from 'next';
 import { Geist, Geist_Mono } from 'next/font/google';
+import { ThemeProvider } from 'next-themes';
+import { NextIntlClientProvider } from 'next-intl';
+import { Toast } from '@heroui/react';
 import './globals.css';
 
 const geistSans = Geist({
@@ -22,8 +25,17 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<'/'>) {
   return (
-    <html lang="en" className={`${geistSans.className} ${geistMono.variable} h-full antialiased`}>
-      <body className="min-h-full">{children}</body>
+    <html
+      suppressHydrationWarning
+      lang="en"
+      className={`${geistSans.className} ${geistMono.variable} h-full antialiased`}
+    >
+      <body className="min-h-full">
+        <Toast.Provider />
+        <ThemeProvider themes={['light', 'dark']}>
+          <NextIntlClientProvider>{children}</NextIntlClientProvider>
+        </ThemeProvider>
+      </body>
     </html>
   );
 }

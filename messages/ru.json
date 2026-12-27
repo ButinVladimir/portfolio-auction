@@ -1,0 +1,15 @@
+{
+  "SignInPage": {
+    "title": "Регистрация",
+    "accountEmail": "Емейл аккаунта",
+    "password": "Пароль",
+    "resetPassword": "Сменить пароль",
+    "signUp": "Зарегистрироваться",
+    "signIn": "Войти",
+    "errorIncorrectEmail": "Некорректный емейл",
+    "errorIncorrectPassword": "Некорректный пароль"
+  },
+  "betterAuth": {
+    "INVALID_EMAIL_OR_PASSWORD": "Неправильный емейл или пароль"
+  }
+}

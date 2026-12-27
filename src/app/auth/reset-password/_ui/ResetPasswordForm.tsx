@@ -5,7 +5,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import authClient from '@/app/_lib/auth-client';
-import Loader from '@/app/ui/loader';
+import Loader from '@/app/_ui/loader';
 import { ChangePasswordFormSchema, changePasswordFormSchema } from '../_lib/definitions';
 
 interface IChangePasswordFormProps {

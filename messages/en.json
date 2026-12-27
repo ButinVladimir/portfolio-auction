@@ -1,0 +1,24 @@
+{
+  "SignInPage": {
+    "title": "Sign in",
+    "accountEmail": "Account email",
+    "password": "Password",
+    "resetPassword": "Reset password",
+    "signUp": "Sign up",
+    "signIn": "Sign in",
+    "errorIncorrectEmail": "Email is incorrect",
+    "errorIncorrectPassword": "Password is incorrect"
+  },
+  "SignUpPage": {
+    "title": "Sign up",
+    "selectAnAccountType": "Select an account type",
+    "individual": "Individual",
+    "legalEntity": "Legal entity",
+    "signIn": "Sign in",
+    "next": "Next",
+    "errorIncorrectAccountType": "Account type is incorrect"
+  },
+  "betterAuth": {
+    "INVALID_EMAIL_OR_PASSWORD": "Invalid email or password"
+  }
+}
