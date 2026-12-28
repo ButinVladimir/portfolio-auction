@@ -2,6 +2,7 @@
 
 import { z } from 'zod';
 import { redirect, RedirectType } from 'next/navigation';
+import { revalidatePath } from 'next/cache';
 import container from '@/backend/container';
 import serviceIdentifiers from '@/backend/identifiers';
 import { IAuthService } from '@/backend/services/auth';
@@ -13,7 +14,6 @@ export async function signUp(payload: SignUpFormSchema): Promise<SignUpFormRespo
   if (!validatedFields.success) {
     return {
       errors: z.flattenError(validatedFields.error).fieldErrors,
-      message: '',
     };
   }
 
@@ -25,10 +25,11 @@ export async function signUp(payload: SignUpFormSchema): Promise<SignUpFormRespo
     console.error(error);
 
     return {
-      message: 'An error has occurred',
+      code: 'GENERIC_ERROR',
       errors: {},
     };
   }
 
+  revalidatePath('/auth');
   redirect(`/auth/sign-up/completed`, RedirectType.replace);
 }

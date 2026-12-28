@@ -2,8 +2,19 @@
 
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import Link from 'next/link';
-import Loader from '@/app/_ui/loader';
+import {
+  Form,
+  Fieldset,
+  Label,
+  Input,
+  FieldError,
+  Button,
+  TextField,
+  Spinner,
+  toast,
+} from '@heroui/react';
+import { useRouter } from 'next/navigation';
+import { useTranslations } from 'next-intl';
 import {
   RequestPasswordResetFormSchema,
   requestPasswordResetFormSchema,
@@ -11,6 +22,8 @@ import {
 import { requestPasswordChange } from '../_actions/request-password-reset';
 
 export default function RequestPasswordResetForm() {
+  const t = useTranslations('RequestPasswordResetPage');
+  const authT = useTranslations('betterAuth');
   const form = useForm<RequestPasswordResetFormSchema>({
     resolver: zodResolver(requestPasswordResetFormSchema),
     mode: 'onTouched',
@@ -18,14 +31,19 @@ export default function RequestPasswordResetForm() {
       email: '',
     },
   });
+  const router = useRouter();
 
   const errors = form.formState.errors;
+
+  const handleSignIn = () => {
+    router.push('/auth/sign-in');
+  };
 
   const handleSubmit = form.handleSubmit(async (data) => {
     const result = await requestPasswordChange(data);
 
-    if (result.message) {
-      form.setError('root', { message: result.message });
+    if (result?.code) {
+      toast(authT(result?.code), { variant: 'danger' });
     }
 
     if (result.errors) {
@@ -43,38 +61,47 @@ export default function RequestPasswordResetForm() {
   });
 
   return (
-    <form className="contents" onSubmit={handleSubmit} noValidate>
-      <h3 className="text-2xl text-gray-950 mb-2">Request password change</h3>
-      <fieldset className="flex flex-col gap-1">
-        <div className="flex flex-col gap-0.5">
-          <label className="text-sm text-gray-700" htmlFor="user-email">
-            Account email
-          </label>
-          <input
-            className="block w-full rounded-md border bg-white border-gray-500 py-2 px-4 text-md outline-1 outline-gray-100 placeholder:text-gray-500"
-            type="email"
-            id="email"
-            {...form.register('email')}
-          />
-          <p className="text-xs text-red-600">{errors.email?.message}</p>
-        </div>
-      </fieldset>
+    <Form className="contents" onSubmit={handleSubmit}>
+      <Fieldset>
+        <Fieldset.Legend>{t('title')}</Fieldset.Legend>
+        <Fieldset.Group>
+          <TextField
+            isRequired
+            isInvalid={!!errors.email}
+            isDisabled={form.formState.isLoading}
+            aria-label={t('accountEmail')}
+          >
+            <Label htmlFor="email-input" aria-labelledby="email-input">
+              {t('accountEmail')}
+            </Label>
+            <Input
+              id="email-input"
+              type="email"
+              disabled={form.formState.isLoading}
+              {...form.register('email')}
+            />
+            <FieldError>{errors.email?.message ? t(errors.email.message) : ''}</FieldError>
+          </TextField>
+        </Fieldset.Group>
 
-      {errors.root && <p className="text-sm text-red-600">{errors.root.message}</p>}
+        <Fieldset.Actions>
+          <Button type="button" variant="outline" onClick={handleSignIn}>
+            {t('signIn')}
+          </Button>
 
-      <div className="flex flex-row gap-4 justify-end items-center mt-2">
-        <Link href="/auth/sign-in" className="text-blue-500 underline cursor-pointer text-md">
-          Sign in
-        </Link>
-
-        <button
-          type="submit"
-          disabled={!form.formState.isValid || form.formState.isSubmitting}
-          className="flex justify-center items-center rounded-sm bg-blue-500 text-white py-2 px-4 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed text-md"
-        >
-          {form.formState.isSubmitting ? <Loader /> : 'Request password change'}
-        </button>
-      </div>
-    </form>
+          <Button
+            type="submit"
+            variant="primary"
+            isDisabled={!form.formState.isValid || form.formState.isSubmitting}
+          >
+            {form.formState.isSubmitting ? (
+              <Spinner className="text-background" size="sm" />
+            ) : (
+              t('requestPasswordReset')
+            )}
+          </Button>
+        </Fieldset.Actions>
+      </Fieldset>
+    </Form>
   );
 }

@@ -1,21 +1,20 @@
+import { Typography } from '@heroui/react';
 import type { Metadata } from 'next';
-import Link from 'next/link';
+import { getTranslations } from 'next-intl/server';
 
 export const metadata: Metadata = {
   title: 'Sign Up Completed',
   description: 'Sign up completed message',
 };
 
-export default async function Page() {
+export const instant = false;
+
+export default async function SignUpCompletedPage() {
+  const t = await getTranslations('SignUpCompletedPage');
+
   return (
-    <>
-      <p className="text-md mb-1 mt-0">
-        Your account has been created. To confirm that you have created your account, please visit
-        the link from email.
-      </p>
-      <Link href="/auth/sign-in" className="text-blue-500 underline cursor-pointer text-md">
-        Sign in
-      </Link>
-    </>
+    <Typography type="body" className="mb-6">
+      {t('message')}
+    </Typography>
   );
 }

@@ -2,21 +2,33 @@
 
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import Link from 'next/link';
+import {
+  Form,
+  Fieldset,
+  Label,
+  Input,
+  FieldError,
+  Button,
+  TextField,
+  Spinner,
+  toast,
+} from '@heroui/react';
 import { useRouter } from 'next/navigation';
+import { useTranslations } from 'next-intl';
 import authClient from '@/app/_lib/auth-client';
-import Loader from '@/app/_ui/loader';
-import { ChangePasswordFormSchema, changePasswordFormSchema } from '../_lib/definitions';
+import { ResetPasswordFormSchema, changePasswordFormSchema } from '../_lib/definitions';
 
-interface IChangePasswordFormProps {
+interface IResetPasswordFormProps {
   token: string;
 }
 
-export default function ChangePasswordForm(props: IChangePasswordFormProps) {
+export default function ResetPasswordForm(props: IResetPasswordFormProps) {
+  const t = useTranslations('ResetPasswordPage');
+  const authT = useTranslations('betterAuth');
   const { push } = useRouter();
   const { token } = props;
 
-  const form = useForm<ChangePasswordFormSchema>({
+  const form = useForm<ResetPasswordFormSchema>({
     resolver: zodResolver(changePasswordFormSchema),
     mode: 'onTouched',
     defaultValues: {
@@ -38,57 +50,59 @@ export default function ChangePasswordForm(props: IChangePasswordFormProps) {
       },
     });
 
-    if (signInResult.error?.message) {
-      form.setError('root', { message: signInResult.error.message });
+    if (signInResult?.error?.code) {
+      toast(authT(signInResult?.error?.code), { variant: 'danger' });
     }
   });
 
   return (
-    <form className="contents" onSubmit={handleSubmit} noValidate>
-      <h3 className="text-2xl text-gray-950 mb-2">Reset password</h3>
-      <fieldset className="flex flex-col gap-1">
-        <div className="flex flex-col gap-0.5">
-          <label className="text-sm text-gray-700" htmlFor="user-email">
-            Password
-          </label>
-          <input
-            className="block w-full rounded-md border bg-white border-gray-500 py-2 px-4 text-md outline-1 outline-gray-100 placeholder:text-gray-500"
-            type="password"
-            id="password"
-            {...form.register('password')}
-          />
-          <p className="text-xs text-red-600">{errors.password?.message}</p>
-        </div>
+    <Form className="contents" onSubmit={handleSubmit}>
+      <Fieldset>
+        <Fieldset.Legend>{t('title')}</Fieldset.Legend>
+        <Fieldset.Group>
+          <TextField
+            isRequired
+            isInvalid={!!errors.password}
+            isDisabled={form.formState.isLoading}
+            aria-label={t('password')}
+          >
+            <Label htmlFor="password" aria-labelledby="password">
+              {t('password')}
+            </Label>
+            <Input id="password" type="password" {...form.register('password')} />
+            <FieldError>{errors.password?.message ? t(errors.password.message) : ''}</FieldError>
+          </TextField>
 
-        <div className="flex flex-col gap-0.5">
-          <label className="text-sm text-gray-700" htmlFor="user-email">
-            Confirm password
-          </label>
-          <input
-            className="block w-full rounded-md border bg-white border-gray-500 py-2 px-4 text-md outline-1 outline-gray-100 placeholder:text-gray-500"
-            type="password"
-            id="confirm-password"
-            {...form.register('confirm_password')}
-          />
-          <p className="text-xs text-red-600">{errors.confirm_password?.message}</p>
-        </div>
-      </fieldset>
+          <TextField
+            isRequired
+            isInvalid={!!errors.confirm_password}
+            isDisabled={form.formState.isLoading}
+            aria-label={t('confirmPassword')}
+          >
+            <Label htmlFor="confirm-password" aria-labelledby="confirm-password">
+              {t('confirmPassword')}
+            </Label>
+            <Input id="confirm-password" type="password" {...form.register('confirm_password')} />
+            <FieldError>
+              {errors.confirm_password?.message ? t(errors.confirm_password.message) : ''}
+            </FieldError>
+          </TextField>
+        </Fieldset.Group>
 
-      {errors.root && <p className="text-sm text-red-600">{errors.root.message}</p>}
-
-      <div className="flex flex-row gap-4 justify-end items-center mt-2">
-        <Link href="/auth/sign-in" className="text-blue-500 underline cursor-pointer text-md">
-          Sign in
-        </Link>
-
-        <button
-          type="submit"
-          disabled={!form.formState.isValid || form.formState.isSubmitting}
-          className="flex justify-center items-center rounded-sm bg-blue-500 text-white py-2 px-4 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed text-md"
-        >
-          {form.formState.isSubmitting ? <Loader /> : 'Reset password'}
-        </button>
-      </div>
-    </form>
+        <Fieldset.Actions>
+          <Button
+            type="submit"
+            variant="primary"
+            isDisabled={!form.formState.isValid || form.formState.isSubmitting}
+          >
+            {form.formState.isSubmitting ? (
+              <Spinner className="text-background" size="sm" />
+            ) : (
+              t('resetPassword')
+            )}
+          </Button>
+        </Fieldset.Actions>
+      </Fieldset>
+    </Form>
   );
 }

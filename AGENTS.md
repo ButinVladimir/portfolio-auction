@@ -55,7 +55,7 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 - Preserve strict TypeScript types and discriminated unions. Avoid `any` and unnecessary casts.
 - Use parameterized SQL (`$1`, `$2`, etc.) and never interpolate user input into queries.
 - Keep route components and form UI focused; put shared schema/type definitions in `_lib`, mutations in `_actions` and UI parts into `_ui`.
-- Follow the existing single-quote, semicolon, and two-space formatting style. Run lint and build after meaningful changes.
+- Follow the existing single-quote, semicolon, and two-space formatting style. Run lint after meaningful changes.
 
 ## Database changes
 

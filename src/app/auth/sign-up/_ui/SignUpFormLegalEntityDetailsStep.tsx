@@ -1,22 +1,25 @@
 'use client';
 
 import { useForm } from 'react-hook-form';
+import { Button, FieldError, Fieldset, Form, Input, Label, TextField } from '@heroui/react';
 import { zodResolver } from '@hookform/resolvers/zod';
+import { useTranslations } from 'next-intl';
 import {
   signUpLegalEntityDetailsFormSchema,
   SignUpLegalEntityDetailsFormSchema,
-} from '../_lib/definitions';
+} from '@/app/_lib/definitions';
 
-interface SignUpFormIndividualDetailsStepProps {
+interface SignUpFormLegalEntityDetailsStepProps {
   defaultValues: SignUpLegalEntityDetailsFormSchema;
   onSubmit: (data: SignUpLegalEntityDetailsFormSchema) => void;
   onGoBack: (data: SignUpLegalEntityDetailsFormSchema) => void;
 }
 
 export default function SignUpFormLegalEntityDetailsStep(
-  props: SignUpFormIndividualDetailsStepProps
+  props: SignUpFormLegalEntityDetailsStepProps
 ) {
   const { defaultValues, onSubmit, onGoBack } = props;
+  const t = useTranslations('legalEntityDetails');
 
   const form = useForm<SignUpLegalEntityDetailsFormSchema>({
     resolver: zodResolver(signUpLegalEntityDetailsFormSchema),
@@ -31,89 +34,93 @@ export default function SignUpFormLegalEntityDetailsStep(
   };
 
   return (
-    <form className="contents" onSubmit={form.handleSubmit(onSubmit)} noValidate>
-      <h4 className="text-xl text-gray-950 mb-2">Individual details</h4>
-      <fieldset className="flex flex-col gap-1">
-        <div className="flex flex-col gap-0.5">
-          <label className="text-sm text-gray-700" htmlFor="first-name">
-            Name
-          </label>
-          <input
-            className="block w-full rounded-md border bg-white border-gray-500 py-2 px-4 text-md outline-1 outline-gray-100 placeholder:text-gray-500"
-            id="first-name"
-            {...form.register('name')}
-          />
-          <p className="text-xs text-red-600">{errors.name?.message}</p>
-        </div>
+    <Form className="contents" onSubmit={form.handleSubmit(onSubmit)}>
+      <Fieldset>
+        <Fieldset.Legend>{t('title')}</Fieldset.Legend>
 
-        <div className="flex flex-col gap-0.5">
-          <label className="text-sm text-gray-700" htmlFor="last-name">
-            Identification number
-          </label>
-          <input
-            className="block w-full rounded-md border bg-white border-gray-500 py-2 px-4 text-md outline-1 outline-gray-100 placeholder:text-gray-500"
-            id="identification-number"
-            {...form.register('identification_number')}
-          />
-          <p className="text-xs text-red-600">{errors.identification_number?.message}</p>
-        </div>
+        <Fieldset.Group>
+          <TextField
+            isRequired
+            isInvalid={!!errors.name}
+            isDisabled={form.formState.isLoading}
+            aria-label={t('name')}
+          >
+            <Label htmlFor="name" aria-labelledby="name">
+              {t('name')}
+            </Label>
+            <Input id="name" {...form.register('name')} />
+            <FieldError>{errors.name?.message ? t(errors.name.message) : ''}</FieldError>
+          </TextField>
 
-        <div className="flex flex-col gap-0.5">
-          <label className="text-sm text-gray-700" htmlFor="last-name">
-            Address
-          </label>
-          <input
-            className="block w-full rounded-md border bg-white border-gray-500 py-2 px-4 text-md outline-1 outline-gray-100 placeholder:text-gray-500"
-            id="address"
-            {...form.register('address')}
-          />
-          <p className="text-xs text-red-600">{errors.address?.message}</p>
-        </div>
+          <TextField
+            isRequired
+            isInvalid={!!errors.identification_number}
+            isDisabled={form.formState.isLoading}
+            aria-label={t('identificationNumber')}
+          >
+            <Label htmlFor="identification-number" aria-labelledby="identification-number">
+              {t('identificationNumber')}
+            </Label>
+            <Input id="identification-number" {...form.register('identification_number')} />
+            <FieldError>
+              {errors.identification_number?.message ? t(errors.identification_number.message) : ''}
+            </FieldError>
+          </TextField>
 
-        <div className="flex flex-col gap-0.5">
-          <label className="text-sm text-gray-700" htmlFor="last-name">
-            Contact email
-          </label>
-          <input
-            className="block w-full rounded-md border bg-white border-gray-500 py-2 px-4 text-md outline-1 outline-gray-100 placeholder:text-gray-500"
-            id="contact_email"
-            type="email"
-            {...form.register('contact_email')}
-          />
-          <p className="text-xs text-red-600">{errors.contact_email?.message}</p>
-        </div>
+          <TextField
+            isRequired
+            isInvalid={!!errors.address}
+            isDisabled={form.formState.isLoading}
+            aria-label={t('address')}
+          >
+            <Label htmlFor="address" aria-labelledby="address">
+              {t('address')}
+            </Label>
+            <Input id="address" {...form.register('address')} />
+            <FieldError>{errors.address?.message ? t(errors.address.message) : ''}</FieldError>
+          </TextField>
 
-        <div className="flex flex-col gap-0.5">
-          <label className="text-sm text-gray-700" htmlFor="last-name">
-            Contact phone
-          </label>
-          <input
-            className="block w-full rounded-md border bg-white border-gray-500 py-2 px-4 text-md outline-1 outline-gray-100 placeholder:text-gray-500"
-            id="contact_phone"
-            type="tel"
-            {...form.register('contact_phone')}
-          />
-          <p className="text-xs text-red-600">{errors.contact_phone?.message}</p>
-        </div>
-      </fieldset>
+          <TextField
+            isRequired
+            isInvalid={!!errors.contact_email}
+            isDisabled={form.formState.isLoading}
+            aria-label={t('contactEmail')}
+          >
+            <Label htmlFor="contact-email" aria-labelledby="contact-email">
+              {t('contactEmail')}
+            </Label>
+            <Input id="contact-email" type="email" {...form.register('contact_email')} />
+            <FieldError>
+              {errors.contact_email?.message ? t(errors.contact_email.message) : ''}
+            </FieldError>
+          </TextField>
 
-      <div className="flex flex-row gap-4 justify-end items-center mt-2">
-        <button
-          type="button"
-          className="flex justify-center items-center rounded-sm border border-blue-500 text-blue-500 py-2 px-4 cursor-pointer text-md"
-          onClick={handleGoBack}
-        >
-          Back
-        </button>
+          <TextField
+            isRequired
+            isInvalid={!!errors.contact_phone}
+            isDisabled={form.formState.isLoading}
+            aria-label={t('contactPhone')}
+          >
+            <Label htmlFor="contact-phone" aria-labelledby="contact-phone">
+              {t('contactPhone')}
+            </Label>
+            <Input id="contact-phone" type="tel" {...form.register('contact_phone')} />
+            <FieldError>
+              {errors.contact_phone?.message ? t(errors.contact_phone.message) : ''}
+            </FieldError>
+          </TextField>
+        </Fieldset.Group>
 
-        <button
-          type="submit"
-          disabled={!form.formState.isValid}
-          className="flex justify-center items-center rounded-sm bg-blue-500 text-white py-2 px-4 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed text-md"
-        >
-          Next
-        </button>
-      </div>
-    </form>
+        <Fieldset.Actions>
+          <Button type="button" variant="outline" onClick={handleGoBack}>
+            {t('back')}
+          </Button>
+
+          <Button type="submit" variant="primary" isDisabled={!form.formState.isValid}>
+            {t('next')}
+          </Button>
+        </Fieldset.Actions>
+      </Fieldset>
+    </Form>
   );
 }

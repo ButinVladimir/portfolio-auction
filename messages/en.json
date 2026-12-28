@@ -16,9 +16,78 @@
     "legalEntity": "Legal entity",
     "signIn": "Sign in",
     "next": "Next",
-    "errorIncorrectAccountType": "Account type is incorrect"
+    "errorIncorrectAccountType": "Account type is incorrect",
+    "accountDetails": "Account details",
+    "accountEmail": "Account email",
+    "password": "Password",
+    "confirmPassword": "Confirm password",
+    "back": "Back",
+    "signUp": "Sign up",
+    "errorIncorrectEmail": "Email is incorrect",
+    "errorIncorrectPassword": "Password is incorrect",
+    "errorPasswordsDoNotMatch": "Passwords don't match"
+  },
+  "SignUpCompletedPage": {
+    "message": "Your account has been created. To confirm that you have created your account, please visit the link from email."
+  },
+  "RequestPasswordResetPage": {
+    "title": "Password reset request",
+    "accountEmail": "Account email",
+    "signIn": "Sign in",
+    "requestPasswordReset": "Request password reset",
+    "errorIncorrectEmail": "Email is incorrect"
+  },
+  "RequestPasswordResetCompletedPage": {
+    "message": "Request to reset a password for your account has been created. To reset your password, please visit the link from email."
+  },
+  "ResetPasswordPage": {
+    "title": "Reset password",
+    "password": "Password",
+    "confirmPassword": "Confirm password",
+    "resetPassword": "Reset password",
+    "errorIncorrectPassword": "Password is incorrect",
+    "errorPasswordsDoNotMatch": "Passwords don't match"
+  },
+  "ResetPasswordCompletedPage": {
+    "message": "Password has been changed. Now you need to sign in using new password. Please return to sign in page.",
+    "signIn":"Sign in"
+  },
+  "individualDetails": {
+    "title": "Individual details",
+    "firstName": "First name",
+    "lastName": "Last name",
+    "identificationNumber": "Identification number",
+    "address": "Address",
+    "contactEmail": "Contact email",
+    "contactPhone": "Contact phone",
+    "back": "Back",
+    "next": "Next",
+    "errorIncorrectFirstName": "First name is incorrect",
+    "errorIncorrectLastName": "Last name is incorrect",
+    "errorIncorrectIdentificationNumber": "Identification number is incorrect",
+    "errorIncorrectAddress": "Address is incorrect",
+    "errorIncorrectContactEmail": "Contact email is incorrect",
+    "errorIncorrectContactPhone": "Contact phone is incorrect"
+  },
+  "legalEntityDetails": {
+    "title": "Legal entity details",
+    "name": "Name",
+    "identificationNumber": "Identification number",
+    "address": "Address",
+    "contactEmail": "Contact email",
+    "contactPhone": "Contact phone",
+    "back": "Back",
+    "next": "Next",
+    "errorIncorrectName": "Name is incorrect",
+    "errorIncorrectIdentificationNumber": "Identification number is incorrect",
+    "errorIncorrectAddress": "Address is incorrect",
+    "errorIncorrectContactEmail": "Contact email is incorrect",
+    "errorIncorrectContactPhone": "Contact phone is incorrect"
   },
   "betterAuth": {
-    "INVALID_EMAIL_OR_PASSWORD": "Invalid email or password"
+    "INVALID_EMAIL_OR_PASSWORD": "Invalid email or password",
+    "EMAIL_NOT_VERIFIED": "Email is not verified",
+    "GENERIC_ERROR": "An error has occurred",
+    "INVALID_TOKEN": "Invalid token"
   }
 }

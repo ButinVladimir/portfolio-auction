@@ -2,7 +2,7 @@ import { z } from 'zod';
 
 export const changePasswordFormSchema = z
   .object({
-    password: z.string('Password is incorrect').min(6).max(50),
+    password: z.string('errorIncorrectPassword').min(6).max(50),
     confirm_password: z.string(),
   })
   .refine(
@@ -11,15 +11,15 @@ export const changePasswordFormSchema = z
     },
     {
       path: ['confirm_password'],
-      error: "Passwords don't match",
+      error: 'errorPasswordsDoNotMatch',
     }
   );
 
-export type ChangePasswordFormSchema = z.infer<typeof changePasswordFormSchema>;
+export type ResetPasswordFormSchema = z.infer<typeof changePasswordFormSchema>;
 
-export type ChangePasswordFormSchemaResponse = {
+export type ResetPasswordFormSchemaResponse = {
   message?: string;
   errors?: {
-    [key in keyof ChangePasswordFormSchema]?: string[];
+    [key in keyof ResetPasswordFormSchema]?: string[];
   };
 };

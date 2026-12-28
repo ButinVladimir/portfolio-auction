@@ -58,6 +58,12 @@ export async function makeAuthConfig(pool: Pool) {
       requireEmailVerification: true,
       autoSignIn: false,
       minPasswordLength: 6,
+      customSyntheticUser: ({ id, coreFields, additionalFields }) => ({
+        id,
+        ...coreFields,
+        ...additionalFields,
+        userExistsAlready: true,
+      }),
       sendResetPassword: async ({ user, token, url }) => {
         console.log(`
   --------------------------------------\n

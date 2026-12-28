@@ -1,6 +1,12 @@
 'use client';
 
 import { useForm } from 'react-hook-form';
+import { zodResolver } from '@hookform/resolvers/zod';
+import {
+  signUpAccountDetailsFormSchema,
+  SignUpAccountDetailsFormSchema,
+  SignUpFormResponse,
+} from '../_lib/definitions';
 import {
   Form,
   Fieldset,
@@ -9,16 +15,10 @@ import {
   FieldError,
   Button,
   TextField,
-  toast,
   Spinner,
+  toast,
 } from '@heroui/react';
-import { zodResolver } from '@hookform/resolvers/zod';
-import {
-  signUpAccountDetailsFormSchema,
-  SignUpAccountDetailsFormSchema,
-  SignUpFormResponse,
-} from '../_lib/definitions';
-import Loader from '@/app/_ui/loader';
+import { useTranslations } from 'next-intl';
 
 interface SignUpFormAccountDetailsStepProps {
   defaultValues: SignUpAccountDetailsFormSchema;
@@ -28,6 +28,8 @@ interface SignUpFormAccountDetailsStepProps {
 
 export default function SignUpFormAccountDetailsStep(props: SignUpFormAccountDetailsStepProps) {
   const { defaultValues, onSubmit, onGoBack } = props;
+  const t = useTranslations('SignUpPage');
+  const authT = useTranslations('betterAuth');
 
   const form = useForm<SignUpAccountDetailsFormSchema>({
     resolver: zodResolver(signUpAccountDetailsFormSchema),
@@ -44,8 +46,8 @@ export default function SignUpFormAccountDetailsStep(props: SignUpFormAccountDet
   const handleSubmit = form.handleSubmit(async (data) => {
     const result = await onSubmit(data);
 
-    if (result.message) {
-      form.setError('root', { message: result.message });
+    if (result?.code) {
+      toast(authT(result?.code), { variant: 'danger' });
     }
 
     if (result.errors) {
@@ -63,68 +65,73 @@ export default function SignUpFormAccountDetailsStep(props: SignUpFormAccountDet
   });
 
   return (
-    <form className="contents" onSubmit={handleSubmit} noValidate>
-      <h4 className="text-xl text-gray-950 mb-2">Account details</h4>
-      <fieldset className="flex flex-col gap-1">
-        <div className="flex flex-col gap-0.5">
-          <label className="text-sm text-gray-700" htmlFor="user-email">
-            Account email
-          </label>
-          <input
-            className="block w-full rounded-md border bg-white border-gray-500 py-2 px-4 text-md outline-1 outline-gray-100 placeholder:text-gray-500"
-            type="email"
-            id="user-email"
-            {...form.register('user_email')}
-          />
-          <p className="text-xs text-red-600">{errors.user_email?.message}</p>
-        </div>
+    <Form className="contents" onSubmit={handleSubmit}>
+      <Fieldset>
+        <Fieldset.Legend>{t('accountDetails')}</Fieldset.Legend>
 
-        <div className="flex flex-col gap-0.5">
-          <label className="text-sm text-gray-700" htmlFor="user-email">
-            Password
-          </label>
-          <input
-            className="block w-full rounded-md border bg-white border-gray-500 py-2 px-4 text-md outline-1 outline-gray-100 placeholder:text-gray-500"
-            type="password"
-            id="password"
-            {...form.register('password')}
-          />
-          <p className="text-xs text-red-600">{errors.password?.message}</p>
-        </div>
+        <Fieldset.Group>
+          <TextField
+            isRequired
+            isInvalid={!!errors.user_email}
+            isDisabled={form.formState.isLoading}
+            aria-label={t('accountEmail')}
+          >
+            <Label htmlFor="user-email" aria-labelledby="user-email">
+              {t('accountEmail')}
+            </Label>
+            <Input id="user-email" type="email" {...form.register('user_email')} />
+            <FieldError>
+              {errors.user_email?.message ? t(errors.user_email.message) : ''}
+            </FieldError>
+          </TextField>
 
-        <div className="flex flex-col gap-0.5">
-          <label className="text-sm text-gray-700" htmlFor="user-email">
-            Confirm password
-          </label>
-          <input
-            className="block w-full rounded-md border bg-white border-gray-500 py-2 px-4 text-md outline-1 outline-gray-100 placeholder:text-gray-500"
-            type="password"
-            id="confirm-password"
-            {...form.register('confirm_password')}
-          />
-          <p className="text-xs text-red-600">{errors.confirm_password?.message}</p>
-        </div>
-      </fieldset>
+          <TextField
+            isRequired
+            isInvalid={!!errors.password}
+            isDisabled={form.formState.isLoading}
+            aria-label={t('password')}
+          >
+            <Label htmlFor="password" aria-labelledby="password">
+              {t('password')}
+            </Label>
+            <Input id="password" type="password" {...form.register('password')} />
+            <FieldError>{errors.password?.message ? t(errors.password.message) : ''}</FieldError>
+          </TextField>
 
-      {errors.root && <p className="text-sm text-red-600">{errors.root.message}</p>}
+          <TextField
+            isRequired
+            isInvalid={!!errors.confirm_password}
+            isDisabled={form.formState.isLoading}
+            aria-label={t('confirmPassword')}
+          >
+            <Label htmlFor="confirm-password" aria-labelledby="confirm-password">
+              {t('confirmPassword')}
+            </Label>
+            <Input id="confirm-password" type="password" {...form.register('confirm_password')} />
+            <FieldError>
+              {errors.confirm_password?.message ? t(errors.confirm_password.message) : ''}
+            </FieldError>
+          </TextField>
+        </Fieldset.Group>
 
-      <div className="flex flex-row gap-4 justify-end items-center mt-2">
-        <button
-          type="button"
-          className="flex justify-center items-center rounded-sm border border-blue-500 text-blue-500 py-2 px-4 cursor-pointer text-md"
-          onClick={handleGoBack}
-        >
-          Back
-        </button>
+        <Fieldset.Actions>
+          <Button type="button" variant="outline" onClick={handleGoBack}>
+            {t('back')}
+          </Button>
 
-        <button
-          type="submit"
-          disabled={!form.formState.isValid || form.formState.isSubmitting}
-          className="flex justify-center items-center rounded-sm bg-blue-500 text-white py-2 px-4 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed text-md"
-        >
-          {form.formState.isSubmitting ? <Loader /> : 'Sign up'}
-        </button>
-      </div>
-    </form>
+          <Button
+            type="submit"
+            variant="primary"
+            isDisabled={!form.formState.isValid || form.formState.isSubmitting}
+          >
+            {form.formState.isSubmitting ? (
+              <Spinner className="text-background" size="sm" />
+            ) : (
+              t('signUp')
+            )}
+          </Button>
+        </Fieldset.Actions>
+      </Fieldset>
+    </Form>
   );
 }

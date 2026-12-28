@@ -58,14 +58,28 @@ export default function SignInForm() {
     <Form className="contents" onSubmit={handleSubmit}>
       <Fieldset>
         <Fieldset.Group>
-          <TextField isRequired isInvalid={!!errors.email} isDisabled={form.formState.isLoading}>
-            <Label htmlFor="email-input">{t('accountEmail')}</Label>
+          <TextField
+            isRequired
+            isInvalid={!!errors.email}
+            isDisabled={form.formState.isLoading}
+            aria-label={t('accountEmail')}
+          >
+            <Label htmlFor="email-input" aria-labelledby="email-input">
+              {t('accountEmail')}
+            </Label>
             <Input id="email-input" {...form.register('email')} />
             <FieldError>{errors.email?.message ? t(errors.email.message) : ''}</FieldError>
           </TextField>
 
-          <TextField isRequired isInvalid={!!errors.password} isDisabled={form.formState.isLoading}>
-            <Label htmlFor="email-input">{t('password')}</Label>
+          <TextField
+            isRequired
+            isInvalid={!!errors.password}
+            isDisabled={form.formState.isLoading}
+            aria-label={t('password')}
+          >
+            <Label htmlFor="password-input" aria-labelledby="password-input">
+              {t('password')}
+            </Label>
             <Input
               id="password-input"
               type="password"

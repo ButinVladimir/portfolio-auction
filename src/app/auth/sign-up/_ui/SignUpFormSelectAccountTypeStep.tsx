@@ -2,22 +2,8 @@
 
 import { Controller, useForm } from 'react-hook-form';
 import { useTranslations } from 'next-intl';
-import {
-  Form,
-  Fieldset,
-  Label,
-  Input,
-  FieldError,
-  Button,
-  TextField,
-  toast,
-  Spinner,
-  RadioGroup,
-  Radio,
-  Description,
-} from '@heroui/react';
+import { Form, Fieldset, Button, RadioGroup, Radio } from '@heroui/react';
 import { zodResolver } from '@hookform/resolvers/zod';
-import Link from 'next/link';
 import { UserType } from '@/backend/definitions';
 import { useRouter } from 'next/navigation';
 import {
@@ -61,13 +47,14 @@ export default function SignUpFormSelectAccountTypeStep(
             name="account_type"
             render={({ field }) => (
               <RadioGroup
+                aria-label={t('selectAnAccountType')}
                 ref={field.ref}
                 name={field.name}
                 value={field.value}
                 onChange={field.onChange}
                 onBlur={field.onBlur}
               >
-                <Radio value={UserType.individual}>
+                <Radio value={UserType.individual} aria-label={t('individual')}>
                   <Radio.Content>
                     <Radio.Control>
                       <Radio.Indicator />
@@ -76,7 +63,7 @@ export default function SignUpFormSelectAccountTypeStep(
                   </Radio.Content>
                 </Radio>
 
-                <Radio value={UserType.legalEntity}>
+                <Radio value={UserType.legalEntity} aria-label={t('legalEntity')}>
                   <Radio.Content>
                     <Radio.Control>
                       <Radio.Indicator />

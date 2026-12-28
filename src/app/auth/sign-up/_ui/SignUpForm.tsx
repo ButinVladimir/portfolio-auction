@@ -3,16 +3,18 @@
 import { Activity, useState } from 'react';
 import { Typography } from '@heroui/react';
 import { useTranslations } from 'next-intl';
+import { UserType } from '@/backend/definitions';
+import {
+  SignUpIndividualDetailsFormSchema,
+  SignUpLegalEntityDetailsFormSchema,
+} from '@/app/_lib/definitions';
 import {
   SignUpAccountDetailsFormSchema,
   SignUpFormSchema,
   signUpFormSteps,
   SignUpFormSteps,
-  SignUpIndividualDetailsFormSchema,
-  SignUpLegalEntityDetailsFormSchema,
   SignUpSelectAccountTypeFormInputSchema,
 } from '../_lib/definitions';
-import { UserType } from '@/backend/definitions';
 import SignUpFormSelectAccountTypeStep from './SignUpFormSelectAccountTypeStep';
 import SignUpFormIndividualDetailsStep from './SignUpFormIndividualDetailsStep';
 import SignUpFormLegalEntityDetailsStep from './SignUpFormLegalEntityDetailsStep';

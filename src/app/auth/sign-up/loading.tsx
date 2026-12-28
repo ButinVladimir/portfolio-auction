@@ -1,3 +1,14 @@
+import { Skeleton } from '@heroui/react';
+
 export default function Loading() {
-  return <span className="text-md">Preparing sign up form...</span>;
+  return (
+    <div className="w-full flex flex-col gap-4">
+      <Skeleton className="h-15 w-full rounded" />
+      <Skeleton className="h-15 w-full rounded" />
+      <div className="w-full flex flex-row gap-2">
+        <Skeleton className="w-20 h-9 rounded" />
+        <Skeleton className="w-20 h-9 rounded" />
+      </div>
+    </div>
+  );
 }

@@ -9,7 +9,85 @@
     "errorIncorrectEmail": "Некорректный емейл",
     "errorIncorrectPassword": "Некорректный пароль"
   },
+  "SignUpPage": {
+    "title": "Регистрация",
+    "selectAnAccountType": "Выберите тип аккаунта",
+    "individual": "Физическое лицо",
+    "legalEntity": "Юридическое лицо",
+    "signIn": "Войти",
+    "next": "Далее",
+    "errorIncorrectAccountType": "Некорректный тип аккаунта",
+    "accountDetails": "Данные аккаунта",
+    "accountEmail": "Емейл аккаунта",
+    "password": "Пароль",
+    "confirmPassword": "Подтвердите пароль",
+    "back": "Назад",
+    "signUp": "Зарегистрироваться",
+    "errorIncorrectEmail": "Некорректный емейл",
+    "errorIncorrectPassword": "Некорректный пароль",
+    "errorPasswordsDoNotMatch": "Пароли не совпадают"
+  },
+  "SignUpCompletedPage": {
+    "message": "Ваш аккаунт создан. Чтобы подтвердить создание аккаунта, перейдите по ссылке из письма."
+  },
+  "RequestPasswordResetPage": {
+    "title": "Запрос на сброс пароля",
+    "accountEmail": "Емейл аккаунта",
+    "signIn": "Войти",
+    "requestPasswordReset": "Запросить сброс пароля",
+    "errorIncorrectEmail": "Некорректный емейл"
+  },
+  "RequestPasswordResetCompletedPage": {
+    "message": "Запрос на сброс пароля для вашего аккаунта создан. Чтобы сбросить пароль, перейдите по ссылке из письма."
+  },
+  "ResetPasswordPage": {
+    "title": "Сброс пароля",
+    "password": "Пароль",
+    "confirmPassword": "Подтвердите пароль",
+    "resetPassword": "Сбросить пароль",
+    "errorIncorrectPassword": "Некорректный пароль",
+    "errorPasswordsDoNotMatch": "Пароли не совпадают"
+  },
+  "ResetPasswordCompletedPage": {
+    "message": "Пароль изменен. Теперь вам нужно войти, используя новый пароль. Вернитесь на страницу входа.",
+    "signIn": "Войти"
+  },
+  "individualDetails": {
+    "title": "Данные физического лица",
+    "firstName": "Имя",
+    "lastName": "Фамилия",
+    "identificationNumber": "Идентификационный номер",
+    "address": "Адрес",
+    "contactEmail": "Контактный емейл",
+    "contactPhone": "Контактный телефон",
+    "back": "Назад",
+    "next": "Далее",
+    "errorIncorrectFirstName": "Некорректное имя",
+    "errorIncorrectLastName": "Некорректная фамилия",
+    "errorIncorrectIdentificationNumber": "Некорректный идентификационный номер",
+    "errorIncorrectAddress": "Некорректный адрес",
+    "errorIncorrectContactEmail": "Некорректный контактный емейл",
+    "errorIncorrectContactPhone": "Некорректный контактный телефон"
+  },
+  "legalEntityDetails": {
+    "title": "Данные юридического лица",
+    "name": "Название",
+    "identificationNumber": "Идентификационный номер",
+    "address": "Адрес",
+    "contactEmail": "Контактный емейл",
+    "contactPhone": "Контактный телефон",
+    "back": "Назад",
+    "next": "Далее",
+    "errorIncorrectName": "Некорректное название",
+    "errorIncorrectIdentificationNumber": "Некорректный идентификационный номер",
+    "errorIncorrectAddress": "Некорректный адрес",
+    "errorIncorrectContactEmail": "Некорректный контактный емейл",
+    "errorIncorrectContactPhone": "Некорректный контактный телефон"
+  },
   "betterAuth": {
-    "INVALID_EMAIL_OR_PASSWORD": "Неправильный емейл или пароль"
+    "INVALID_EMAIL_OR_PASSWORD": "Неправильный емейл или пароль",
+    "EMAIL_NOT_VERIFIED": "Емейл не подтвержден",
+    "GENERIC_ERROR": "Произошла ошибка",
+    "INVALID_TOKEN": "Недействительный токен"
   }
 }

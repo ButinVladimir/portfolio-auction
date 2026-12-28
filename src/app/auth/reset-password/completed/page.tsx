@@ -1,21 +1,26 @@
+import { Typography, Link } from '@heroui/react';
 import type { Metadata } from 'next';
-import Link from 'next/link';
+import { getTranslations } from 'next-intl/server';
+import NextLink from 'next/link';
 
 export const metadata: Metadata = {
-  title: 'Password Change completed',
-  description: 'Password change completed message',
+  title: 'Password Reset Completed',
+  description: 'Password reset completed message',
 };
 
-export default async function Page() {
+export const instant = false;
+
+export default async function ResetPasswordCompletedPage() {
+  const t = await getTranslations('ResetPasswordCompletedPage');
+
   return (
     <>
-      <p className="text-md mb-1 mt-0">
-        Password has been changed. Now you need to sign in using new password. Please return to sign
-        in page:
-      </p>
-      <Link className="text-blue-500 underline cursor-pointer text-md" href={'/auth/sign-in'}>
-        Sign in
-      </Link>
+      <Typography type="body" className="mb-6">
+        {t('message')}
+      </Typography>
+      <NextLink href="/auth/sign-in">
+        <Link>{t('signIn')}</Link>
+      </NextLink>
     </>
   );
 }

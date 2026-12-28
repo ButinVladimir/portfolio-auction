@@ -35,6 +35,10 @@ export default class AuthService implements IAuthService {
     console.log('signUpResult');
     console.log(signUpResult);
 
+    if ((signUpResult.user as unknown as { userExistsAlready?: boolean }).userExistsAlready) {
+      throw new Error('User already exists with provided email');
+    }
+
     const userId = signUpResult.user.id;
 
     const sendVerificationEmailResponse = await this.auth.api.sendVerificationEmail({
