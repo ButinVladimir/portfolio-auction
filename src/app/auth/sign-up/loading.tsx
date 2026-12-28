@@ -6,8 +6,8 @@ export default function Loading() {
       <Skeleton className="h-15 w-full rounded" />
       <Skeleton className="h-15 w-full rounded" />
       <div className="w-full flex flex-row gap-2">
-        <Skeleton className="w-20 h-9 rounded" />
-        <Skeleton className="w-20 h-9 rounded" />
+        <Skeleton className="flex-1 h-9 rounded" />
+        <Skeleton className="flex-1 h-9 rounded" />
       </div>
     </div>
   );

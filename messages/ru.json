@@ -62,12 +62,15 @@
     "contactPhone": "Контактный телефон",
     "back": "Назад",
     "next": "Далее",
+    "updateDetails": "Обновить данные",
+    "detailsUpdated": "Данные были обновлены",
     "errorIncorrectFirstName": "Некорректное имя",
     "errorIncorrectLastName": "Некорректная фамилия",
     "errorIncorrectIdentificationNumber": "Некорректный идентификационный номер",
     "errorIncorrectAddress": "Некорректный адрес",
     "errorIncorrectContactEmail": "Некорректный контактный емейл",
-    "errorIncorrectContactPhone": "Некорректный контактный телефон"
+    "errorIncorrectContactPhone": "Некорректный контактный телефон",
+    "errorGeneric": "Произошла ошибка"
   },
   "legalEntityDetails": {
     "title": "Данные юридического лица",
@@ -78,16 +81,25 @@
     "contactPhone": "Контактный телефон",
     "back": "Назад",
     "next": "Далее",
+    "updateDetails": "Обновить данные",
+    "detailsUpdated": "Данные были обновлены",
     "errorIncorrectName": "Некорректное название",
     "errorIncorrectIdentificationNumber": "Некорректный идентификационный номер",
     "errorIncorrectAddress": "Некорректный адрес",
     "errorIncorrectContactEmail": "Некорректный контактный емейл",
-    "errorIncorrectContactPhone": "Некорректный контактный телефон"
+    "errorIncorrectContactPhone": "Некорректный контактный телефон",
+    "errorGeneric": "Произошла ошибка"
   },
   "betterAuth": {
     "INVALID_EMAIL_OR_PASSWORD": "Неправильный емейл или пароль",
     "EMAIL_NOT_VERIFIED": "Емейл не подтвержден",
     "GENERIC_ERROR": "Произошла ошибка",
     "INVALID_TOKEN": "Недействительный токен"
+  },
+  "layout": {
+    "signOut": "Выйти",
+    "accountSettings": "Настройки пользователя",
+    "individualDetails": "Данные физического лица",
+    "legalEntityDetails": "Данные юридического лица"
   }
 }

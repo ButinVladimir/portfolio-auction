@@ -1,9 +1,11 @@
 const serviceIdentifiers = {
   postgresClient: Symbol('postgresClient'),
-  authConfig: Symbol('authConfig'),
+  auth: Symbol('auth'),
   individualDao: Symbol('individualDao'),
   legalEntityDao: Symbol('legalEntityDao'),
   authService: Symbol('authService'),
+  individualService: Symbol('individualService'),
+  legalEntityService: Symbol('legalEntityService'),
 };
 
 export default serviceIdentifiers;

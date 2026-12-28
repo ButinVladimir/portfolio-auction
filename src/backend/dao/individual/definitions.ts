@@ -12,8 +12,18 @@ export interface IndividualTableRow {
 }
 
 export type AddIndividualInput = Omit<IndividualTableRow, 'id'>;
+export type UpdateIndividualInput = Omit<IndividualTableRow, 'id' | 'user_id'>;
 
 export interface IIndividualDao {
   addIndividual(input: AddIndividualInput, connection: PoolClient): Promise<IndividualTableRow>;
   getIndividualById(id: string, connection: PoolClient): Promise<IndividualTableRow | undefined>;
+  getIndividualByUserId(
+    userId: string,
+    connection: PoolClient
+  ): Promise<IndividualTableRow | undefined>;
+  updateIndividualByUserId(
+    userId: string,
+    input: UpdateIndividualInput,
+    connection: PoolClient
+  ): Promise<boolean>;
 }

@@ -50,7 +50,7 @@
   },
   "ResetPasswordCompletedPage": {
     "message": "Password has been changed. Now you need to sign in using new password. Please return to sign in page.",
-    "signIn":"Sign in"
+    "signIn": "Sign in"
   },
   "individualDetails": {
     "title": "Individual details",
@@ -62,12 +62,15 @@
     "contactPhone": "Contact phone",
     "back": "Back",
     "next": "Next",
+    "updateDetails": "Update details",
+    "detailsUpdated": "Details has been updated",
     "errorIncorrectFirstName": "First name is incorrect",
     "errorIncorrectLastName": "Last name is incorrect",
     "errorIncorrectIdentificationNumber": "Identification number is incorrect",
     "errorIncorrectAddress": "Address is incorrect",
     "errorIncorrectContactEmail": "Contact email is incorrect",
-    "errorIncorrectContactPhone": "Contact phone is incorrect"
+    "errorIncorrectContactPhone": "Contact phone is incorrect",
+    "errorGeneric": "An error has occurred"
   },
   "legalEntityDetails": {
     "title": "Legal entity details",
@@ -78,16 +81,25 @@
     "contactPhone": "Contact phone",
     "back": "Back",
     "next": "Next",
+    "updateDetails": "Update details",
+    "detailsUpdated": "Details has been updated",
     "errorIncorrectName": "Name is incorrect",
     "errorIncorrectIdentificationNumber": "Identification number is incorrect",
     "errorIncorrectAddress": "Address is incorrect",
     "errorIncorrectContactEmail": "Contact email is incorrect",
-    "errorIncorrectContactPhone": "Contact phone is incorrect"
+    "errorIncorrectContactPhone": "Contact phone is incorrect",
+    "errorGeneric": "An error has occurred"
   },
   "betterAuth": {
     "INVALID_EMAIL_OR_PASSWORD": "Invalid email or password",
     "EMAIL_NOT_VERIFIED": "Email is not verified",
     "GENERIC_ERROR": "An error has occurred",
     "INVALID_TOKEN": "Invalid token"
+  },
+  "layout": {
+    "signOut": "Sign out",
+    "accountSettings": "Account settings",
+    "individualDetails": "Individual details",
+    "legalEntityDetails": "Legal entity details"
   }
 }

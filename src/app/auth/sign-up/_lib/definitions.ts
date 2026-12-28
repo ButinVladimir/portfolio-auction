@@ -1,9 +1,6 @@
 import { z } from 'zod';
 import { UserType } from '@/backend/definitions';
-import {
-  signUpIndividualDetailsFormSchema,
-  signUpLegalEntityDetailsFormSchema,
-} from '@/app/_lib/definitions';
+import { individualDetailsFormSchema, legalEntityDetailsFormSchema } from '@/app/_lib/definitions';
 
 export enum SignUpFormSteps {
   selectAccountType = 'selectAccountType',
@@ -18,7 +15,7 @@ export const signUpFormSteps = [
 ];
 
 export const signUpSelectAccountTypeFormSchema = z.object({
-  account_type: z.enum([UserType.individual, UserType.legalEntity], {
+  user_type: z.enum([UserType.individual, UserType.legalEntity], {
     message: 'errorIncorrectAccountType',
   }),
 });
@@ -48,12 +45,12 @@ export const signUpAccountDetailsFormSchema = z
 export type SignUpAccountDetailsFormSchema = z.infer<typeof signUpAccountDetailsFormSchema>;
 
 export const signUpFormSchema = z
-  .discriminatedUnion('account_type', [
-    signUpIndividualDetailsFormSchema.extend(
-      z.object({ account_type: z.literal(UserType.individual) }).shape
+  .discriminatedUnion('user_type', [
+    individualDetailsFormSchema.extend(
+      z.object({ user_type: z.literal(UserType.individual) }).shape
     ),
-    signUpLegalEntityDetailsFormSchema.extend(
-      z.object({ account_type: z.literal(UserType.legalEntity) }).shape
+    legalEntityDetailsFormSchema.extend(
+      z.object({ user_type: z.literal(UserType.legalEntity) }).shape
     ),
   ])
   .and(signUpAccountDetailsFormSchema);
@@ -66,4 +63,4 @@ export type SignUpFormResponse = {
     [key in keyof SignUpFormSchema]?: string[];
   };
 };
-export { signUpIndividualDetailsFormSchema };
+export { individualDetailsFormSchema as signUpIndividualDetailsFormSchema };

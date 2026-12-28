@@ -23,6 +23,8 @@ export const metadata: Metadata = {
   description: 'Auction example project for portfolio',
 };
 
+export const instant = false;
+
 export default function RootLayout({ children }: LayoutProps<'/'>) {
   return (
     <html

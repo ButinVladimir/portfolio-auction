@@ -4,15 +4,12 @@ import { useForm } from 'react-hook-form';
 import { Button, FieldError, Fieldset, Form, Input, Label, TextField } from '@heroui/react';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useTranslations } from 'next-intl';
-import {
-  SignUpIndividualDetailsFormSchema,
-  signUpIndividualDetailsFormSchema,
-} from '@/app/_lib/definitions';
+import { IndividualDetailsFormSchema, individualDetailsFormSchema } from '@/app/_lib/definitions';
 
 interface SignUpFormIndividualDetailsStepProps {
-  defaultValues: SignUpIndividualDetailsFormSchema;
-  onSubmit: (data: SignUpIndividualDetailsFormSchema) => void;
-  onGoBack: (data: SignUpIndividualDetailsFormSchema) => void;
+  defaultValues: IndividualDetailsFormSchema;
+  onSubmit: (data: IndividualDetailsFormSchema) => void;
+  onGoBack: (data: IndividualDetailsFormSchema) => void;
 }
 
 export default function SignUpFormIndividualDetailsStep(
@@ -21,8 +18,8 @@ export default function SignUpFormIndividualDetailsStep(
   const { defaultValues, onSubmit, onGoBack } = props;
   const t = useTranslations('individualDetails');
 
-  const form = useForm<SignUpIndividualDetailsFormSchema>({
-    resolver: zodResolver(signUpIndividualDetailsFormSchema),
+  const form = useForm<IndividualDetailsFormSchema>({
+    resolver: zodResolver(individualDetailsFormSchema),
     mode: 'onTouched',
     defaultValues,
   });

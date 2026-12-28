@@ -1,2 +1,2 @@
-export { default as AuthService } from './auth';
+export { default as AuthService } from './auth-service';
 export * from './definitions';

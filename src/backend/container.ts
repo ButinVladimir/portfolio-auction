@@ -7,6 +7,8 @@ import { IAuthService, AuthService } from './services/auth';
 import { IIndividualDao, IndividualDao } from './dao/individual';
 import { ILegalEntityDao, LegalEntityDao } from './dao/legal-entity';
 import { makeAuthConfig } from './clients/auth-config';
+import { IIndividualService, IndividualService } from './services/individual';
+import { ILegalEntityService, LegalEntityService } from './services/legal-entity';
 
 const container = new Container();
 
@@ -17,7 +19,7 @@ container
   .whenDefault();
 
 container
-  .bind<ReturnType<typeof makeAuthConfig>>(serviceIdentifiers.authConfig)
+  .bind<ReturnType<typeof makeAuthConfig>>(serviceIdentifiers.auth)
   .toResolvedValue(makeAuthConfig, [serviceIdentifiers.postgresClient])
   .inSingletonScope()
   .whenDefault();
@@ -37,6 +39,18 @@ container
 container
   .bind<IAuthService>(serviceIdentifiers.authService)
   .to(AuthService)
+  .inSingletonScope()
+  .whenDefault();
+
+container
+  .bind<IIndividualService>(serviceIdentifiers.individualService)
+  .to(IndividualService)
+  .inSingletonScope()
+  .whenDefault();
+
+container
+  .bind<ILegalEntityService>(serviceIdentifiers.legalEntityService)
+  .to(LegalEntityService)
   .inSingletonScope()
   .whenDefault();
 

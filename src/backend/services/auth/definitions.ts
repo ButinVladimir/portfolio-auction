@@ -1,7 +1,7 @@
 import { UserType } from '@/backend/definitions';
 
 type SignUpInvidualInput = {
-  account_type: UserType.individual;
+  user_type: UserType.individual;
   first_name: string;
   last_name: string;
   identification_number: string;
@@ -11,7 +11,7 @@ type SignUpInvidualInput = {
 };
 
 type SignUpLegalEntityInput = {
-  account_type: UserType.legalEntity;
+  user_type: UserType.legalEntity;
   name: string;
   identification_number: string;
   address: string;
@@ -30,16 +30,9 @@ export type SignUpUserCompleteInput = SignUpUserInput &
 export type User = {
   id: string;
   email: string;
-  userType: UserType;
-  createdAt: Date;
-  updatedAt?: Date;
-};
-
-export type ChangePasswordRequest = {
-  id: string;
-  userId: string;
-  expirationDate: Date;
-  isUsed: boolean;
+  user_type: UserType;
+  created_at: Date;
+  updated_at?: Date;
 };
 
 export interface IAuthService {

@@ -4,10 +4,7 @@ import { Activity, useState } from 'react';
 import { Typography } from '@heroui/react';
 import { useTranslations } from 'next-intl';
 import { UserType } from '@/backend/definitions';
-import {
-  SignUpIndividualDetailsFormSchema,
-  SignUpLegalEntityDetailsFormSchema,
-} from '@/app/_lib/definitions';
+import { IndividualDetailsFormSchema, LegalEntityDetailsFormSchema } from '@/app/_lib/definitions';
 import {
   SignUpAccountDetailsFormSchema,
   SignUpFormSchema,
@@ -26,10 +23,10 @@ export default function SignUpForm() {
   const [stepIndex, setStepIndex] = useState(0);
   const [selectAccountTypeStepValues, setSelectAccountTypeStepValues] =
     useState<SignUpSelectAccountTypeFormInputSchema>({
-      account_type: undefined,
+      user_type: undefined,
     });
   const [individualDetailsStepValues, setIndividualDetailsStepValues] =
-    useState<SignUpIndividualDetailsFormSchema>({
+    useState<IndividualDetailsFormSchema>({
       first_name: '',
       last_name: '',
       identification_number: '',
@@ -38,7 +35,7 @@ export default function SignUpForm() {
       contact_phone: '',
     });
   const [legalEntityDetailsStepValues, setLegalEntityDetailsStepValues] =
-    useState<SignUpLegalEntityDetailsFormSchema>({
+    useState<LegalEntityDetailsFormSchema>({
       name: '',
       identification_number: '',
       address: '',
@@ -63,22 +60,22 @@ export default function SignUpForm() {
     setStepIndex((index) => Math.min(index + 1, signUpFormSteps.length - 1));
   };
 
-  const handleGoBackAtIndividualDetails = (data: SignUpIndividualDetailsFormSchema) => {
+  const handleGoBackAtIndividualDetails = (data: IndividualDetailsFormSchema) => {
     setIndividualDetailsStepValues(data);
     setPrevStep();
   };
 
-  const handleGoNextAtIndividualDetails = (data: SignUpIndividualDetailsFormSchema) => {
+  const handleGoNextAtIndividualDetails = (data: IndividualDetailsFormSchema) => {
     setIndividualDetailsStepValues(data);
     setNextStep();
   };
 
-  const handleGoBackAtLegalEntityDetails = (data: SignUpLegalEntityDetailsFormSchema) => {
+  const handleGoBackAtLegalEntityDetails = (data: LegalEntityDetailsFormSchema) => {
     setLegalEntityDetailsStepValues(data);
     setPrevStep();
   };
 
-  const handleGoNextAtLegalEntityDetails = (data: SignUpLegalEntityDetailsFormSchema) => {
+  const handleGoNextAtLegalEntityDetails = (data: LegalEntityDetailsFormSchema) => {
     setLegalEntityDetailsStepValues(data);
     setNextStep();
   };
@@ -93,16 +90,16 @@ export default function SignUpForm() {
 
     let formData: SignUpFormSchema;
 
-    if (selectAccountTypeStepValues.account_type === UserType.individual) {
+    if (selectAccountTypeStepValues.user_type === UserType.individual) {
       formData = {
         ...data,
-        account_type: UserType.individual,
+        user_type: UserType.individual,
         ...individualDetailsStepValues,
       };
     } else {
       formData = {
         ...data,
-        account_type: UserType.legalEntity,
+        user_type: UserType.legalEntity,
         ...legalEntityDetailsStepValues,
       };
     }
@@ -124,7 +121,7 @@ export default function SignUpForm() {
       <Activity
         mode={
           step === SignUpFormSteps.profileDetails &&
-          selectAccountTypeStepValues.account_type === UserType.individual
+          selectAccountTypeStepValues.user_type === UserType.individual
             ? 'visible'
             : 'hidden'
         }
@@ -139,7 +136,7 @@ export default function SignUpForm() {
       <Activity
         mode={
           step === SignUpFormSteps.profileDetails &&
-          selectAccountTypeStepValues.account_type === UserType.legalEntity
+          selectAccountTypeStepValues.user_type === UserType.legalEntity
             ? 'visible'
             : 'hidden'
         }

@@ -44,7 +44,7 @@ export default function SignUpFormSelectAccountTypeStep(
         <Fieldset.Group>
           <Controller
             control={form.control}
-            name="account_type"
+            name="user_type"
             render={({ field }) => (
               <RadioGroup
                 aria-label={t('selectAnAccountType')}
@@ -89,7 +89,7 @@ export default function SignUpFormSelectAccountTypeStep(
             {t('next')}
           </Button>
         </Fieldset.Actions>
-        <p className="text-xs text-red-600">{errors.account_type?.message}</p>
+        <p className="text-xs text-red-600">{errors.user_type?.message}</p>
       </Fieldset>
     </Form>
   );

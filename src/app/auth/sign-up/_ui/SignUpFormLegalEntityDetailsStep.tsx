@@ -4,15 +4,12 @@ import { useForm } from 'react-hook-form';
 import { Button, FieldError, Fieldset, Form, Input, Label, TextField } from '@heroui/react';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useTranslations } from 'next-intl';
-import {
-  signUpLegalEntityDetailsFormSchema,
-  SignUpLegalEntityDetailsFormSchema,
-} from '@/app/_lib/definitions';
+import { legalEntityDetailsFormSchema, LegalEntityDetailsFormSchema } from '@/app/_lib/definitions';
 
 interface SignUpFormLegalEntityDetailsStepProps {
-  defaultValues: SignUpLegalEntityDetailsFormSchema;
-  onSubmit: (data: SignUpLegalEntityDetailsFormSchema) => void;
-  onGoBack: (data: SignUpLegalEntityDetailsFormSchema) => void;
+  defaultValues: LegalEntityDetailsFormSchema;
+  onSubmit: (data: LegalEntityDetailsFormSchema) => void;
+  onGoBack: (data: LegalEntityDetailsFormSchema) => void;
 }
 
 export default function SignUpFormLegalEntityDetailsStep(
@@ -21,8 +18,8 @@ export default function SignUpFormLegalEntityDetailsStep(
   const { defaultValues, onSubmit, onGoBack } = props;
   const t = useTranslations('legalEntityDetails');
 
-  const form = useForm<SignUpLegalEntityDetailsFormSchema>({
-    resolver: zodResolver(signUpLegalEntityDetailsFormSchema),
+  const form = useForm<LegalEntityDetailsFormSchema>({
+    resolver: zodResolver(legalEntityDetailsFormSchema),
     mode: 'onTouched',
     defaultValues,
   });
