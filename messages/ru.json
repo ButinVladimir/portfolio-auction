@@ -52,6 +52,26 @@
     "message": "Пароль изменен. Теперь вам нужно войти, используя новый пароль. Вернитесь на страницу входа.",
     "signIn": "Войти"
   },
+  "AccountSettingsPage": {
+    "changeEmail": "Изменить емейл",
+    "changePassword": "Изменить пароль",
+    "deleteAccount": "Удалить аккаунт",
+    "close": "Закрыть",
+    "errorGeneric": "Произошла ошибка",
+    "changeEmailFormTitle": "Смена емейла",
+    "newEmail": "Новый емейл",
+    "emailChangeConfirmed": "Письмо для подтверждения изменения емейла было отправлено",
+    "errorIncorrectNewEmail": "Некорректный емейл",
+    "changePasswordFormTitle": "Смена пароля",
+    "currentPassword": "Текущий пароль",
+    "newPassword": "Новый пароль",
+    "confirmPassword": "Подтвердите пароль",
+    "errorIncorrectPassword": "Некорректный пароль",
+    "errorPasswordsDoNotMatch": "Пароли не совпадают",
+    "passwordChangeConfirmed": "Пароль был изменен",
+    "deleteAccountTitle": "Удаление аккаунта",
+    "deleteAccountWarning": "Вы действительно хотите удалить свой аккаунт? Это действие невозможно отменить."
+  },
   "individualDetails": {
     "title": "Данные физического лица",
     "firstName": "Имя",
@@ -94,7 +114,8 @@
     "INVALID_EMAIL_OR_PASSWORD": "Неправильный емейл или пароль",
     "EMAIL_NOT_VERIFIED": "Емейл не подтвержден",
     "GENERIC_ERROR": "Произошла ошибка",
-    "INVALID_TOKEN": "Недействительный токен"
+    "INVALID_TOKEN": "Недействительный токен",
+    "INVALID_PASSWORD": "Неправильный пароль"
   },
   "layout": {
     "signOut": "Выйти",

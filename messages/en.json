@@ -52,6 +52,26 @@
     "message": "Password has been changed. Now you need to sign in using new password. Please return to sign in page.",
     "signIn": "Sign in"
   },
+  "AccountSettingsPage": {
+    "changeEmail": "Change email",
+    "changePassword": "Change password",
+    "deleteAccount": "Delete account",
+    "close": "Close",
+    "errorGeneric": "An error has occurred",
+    "changeEmailFormTitle": "Change email",
+    "newEmail": "New email",
+    "emailChangeConfirmed": "An email change confirmation email has been sent",
+    "errorIncorrectNewEmail": "Email is incorrect",
+    "changePasswordFormTitle": "Change password",
+    "currentPassword": "Current password",
+    "newPassword": "New password",
+    "confirmPassword": "Confirm password",
+    "errorIncorrectPassword": "Password is incorrect",
+    "errorPasswordsDoNotMatch": "Passwords don't match",
+    "passwordChangeConfirmed": "Password has been changed",
+    "deleteAccountTitle": "Delete account",
+    "deleteAccountWarning": "Are you sure want to delete your account? This action cannot be reversed."
+  },
   "individualDetails": {
     "title": "Individual details",
     "firstName": "First name",
@@ -94,7 +114,8 @@
     "INVALID_EMAIL_OR_PASSWORD": "Invalid email or password",
     "EMAIL_NOT_VERIFIED": "Email is not verified",
     "GENERIC_ERROR": "An error has occurred",
-    "INVALID_TOKEN": "Invalid token"
+    "INVALID_TOKEN": "Invalid token",
+    "INVALID_PASSWORD": "Invalid password"
   },
   "layout": {
     "signOut": "Sign out",

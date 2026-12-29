@@ -6,13 +6,13 @@ export const metadata: Metadata = {
   description: 'Password reset form',
 };
 
-interface AuthRequestPasswordChangeCompletedPageProps {
+interface AuthRequestPasswordResetCompletedPageProps {
   searchParams?: Promise<{ token?: string }>;
 }
 
 export const instant = false;
 
-export default async function Page(props: AuthRequestPasswordChangeCompletedPageProps) {
+export default async function Page(props: AuthRequestPasswordResetCompletedPageProps) {
   const searchParams = await props?.searchParams;
 
   if (!searchParams?.token) {

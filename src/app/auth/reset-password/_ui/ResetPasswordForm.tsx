@@ -63,7 +63,7 @@ export default function ResetPasswordForm(props: IResetPasswordFormProps) {
           <TextField
             isRequired
             isInvalid={!!errors.password}
-            isDisabled={form.formState.isLoading}
+            isDisabled={formState.isSubmitting}
             aria-label={t('password')}
           >
             <Label htmlFor="password" aria-labelledby="password">
@@ -76,11 +76,11 @@ export default function ResetPasswordForm(props: IResetPasswordFormProps) {
           <TextField
             isRequired
             isInvalid={!!errors.confirm_password}
-            isDisabled={form.formState.isLoading}
-            aria-label={t('confirmPassword')}
+            isDisabled={formState.isSubmitting}
+            aria-label={t('confirm_password')}
           >
             <Label htmlFor="confirm-password" aria-labelledby="confirm-password">
-              {t('confirmPassword')}
+              {t('confirm_password')}
             </Label>
             <Input id="confirm-password" type="password" {...form.register('confirm_password')} />
             <FieldError>

@@ -68,7 +68,7 @@ export default function RequestPasswordResetForm() {
           <TextField
             isRequired
             isInvalid={!!errors.email}
-            isDisabled={form.formState.isLoading}
+            isDisabled={form.formState.isSubmitting}
             aria-label={t('accountEmail')}
           >
             <Label htmlFor="email-input" aria-labelledby="email-input">
@@ -77,7 +77,7 @@ export default function RequestPasswordResetForm() {
             <Input
               id="email-input"
               type="email"
-              disabled={form.formState.isLoading}
+              disabled={form.formState.isSubmitting}
               {...form.register('email')}
             />
             <FieldError>{errors.email?.message ? t(errors.email.message) : ''}</FieldError>

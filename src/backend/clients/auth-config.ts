@@ -1,10 +1,33 @@
 import { Pool } from 'pg';
-import { betterAuth } from 'better-auth';
+import { APIError, betterAuth } from 'better-auth';
+import { User } from '../services/auth';
 
 export async function makeAuthConfig(pool: Pool) {
   return betterAuth({
     database: pool,
+    databaseHooks: {
+      session: {
+        create: {
+          async before(session, context) {
+            const user = (await context?.context?.internalAdapter.findUserById(
+              session.userId
+            )) as unknown as User | undefined;
+
+            if (user?.is_deleted) {
+              throw APIError.from('UNAUTHORIZED', {
+                message: 'Invalid email or password',
+                code: 'INVALID_EMAIL_OR_PASSWORD',
+              });
+            }
+          },
+        },
+      },
+    },
     user: {
+      changeEmail: {
+        enabled: true,
+        updateEmailWithoutVerification: true,
+      },
       modelName: 'user',
       fields: {
         createdAt: 'created_at',
@@ -20,6 +43,14 @@ export async function makeAuthConfig(pool: Pool) {
           type: 'string',
           required: true,
         },
+      },
+      validateUserInfo(data) {
+        if (data.user.is_deleted) {
+          return {
+            error: 'user_is_deleted',
+            errorDescription: 'User is deleted',
+          };
+        }
       },
     },
     account: {
@@ -68,7 +99,7 @@ export async function makeAuthConfig(pool: Pool) {
         console.log(`
   --------------------------------------\n
   Reset password link has been sent.
-  User "${user.name}" has signed up.\n
+  User "${user.email}" has signed up.\n
   Reset password token is "${token}".
   Reset password URL is "${url}".
   --------------------------------------\n`);
@@ -81,8 +112,7 @@ export async function makeAuthConfig(pool: Pool) {
       sendVerificationEmail: async ({ user, token, url }) => {
         console.log(`
   --------------------------------------\n
-  Verification link has been sent.
-  User "${user.name}" has signed up.\n
+  Verification link has been sent for user ${user.email}.
   Verification token is "${token}".
   Verification URL is "${url}".
   --------------------------------------\n`);

@@ -33,9 +33,11 @@ export type User = {
   user_type: UserType;
   created_at: Date;
   updated_at?: Date;
+  is_deleted: boolean;
 };
 
 export interface IAuthService {
   signUp(input: SignUpUserCompleteInput): Promise<void>;
   requestPasswordReset(userId: string): Promise<void>;
+  deleteUser(): Promise<void>;
 }

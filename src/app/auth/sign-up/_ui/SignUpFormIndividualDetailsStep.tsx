@@ -39,7 +39,7 @@ export default function SignUpFormIndividualDetailsStep(
           <TextField
             isRequired
             isInvalid={!!errors.first_name}
-            isDisabled={form.formState.isLoading}
+            isDisabled={formState.isSubmitting}
             aria-label={t('firstName')}
           >
             <Label htmlFor="first-name" aria-labelledby="first-name">
@@ -54,7 +54,7 @@ export default function SignUpFormIndividualDetailsStep(
           <TextField
             isRequired
             isInvalid={!!errors.last_name}
-            isDisabled={form.formState.isLoading}
+            isDisabled={formState.isSubmitting}
             aria-label={t('lastName')}
           >
             <Label htmlFor="last-name" aria-labelledby="last-name">
@@ -67,7 +67,7 @@ export default function SignUpFormIndividualDetailsStep(
           <TextField
             isRequired
             isInvalid={!!errors.identification_number}
-            isDisabled={form.formState.isLoading}
+            isDisabled={formState.isSubmitting}
             aria-label={t('identificationNumber')}
           >
             <Label htmlFor="identification-number" aria-labelledby="identification-number">
@@ -82,7 +82,7 @@ export default function SignUpFormIndividualDetailsStep(
           <TextField
             isRequired
             isInvalid={!!errors.address}
-            isDisabled={form.formState.isLoading}
+            isDisabled={formState.isSubmitting}
             aria-label={t('address')}
           >
             <Label htmlFor="address" aria-labelledby="address">
@@ -95,7 +95,7 @@ export default function SignUpFormIndividualDetailsStep(
           <TextField
             isRequired
             isInvalid={!!errors.contact_email}
-            isDisabled={form.formState.isLoading}
+            isDisabled={formState.isSubmitting}
             aria-label={t('contactEmail')}
           >
             <Label htmlFor="contact-email" aria-labelledby="contact-email">
@@ -110,7 +110,7 @@ export default function SignUpFormIndividualDetailsStep(
           <TextField
             isRequired
             isInvalid={!!errors.contact_phone}
-            isDisabled={form.formState.isLoading}
+            isDisabled={formState.isSubmitting}
             aria-label={t('contactPhone')}
           >
             <Label htmlFor="contact-phone" aria-labelledby="contact-phone">

@@ -61,7 +61,7 @@ export default function SignInForm() {
           <TextField
             isRequired
             isInvalid={!!errors.email}
-            isDisabled={form.formState.isLoading}
+            isDisabled={form.formState.isSubmitting}
             aria-label={t('accountEmail')}
           >
             <Label htmlFor="email-input" aria-labelledby="email-input">
@@ -74,7 +74,7 @@ export default function SignInForm() {
           <TextField
             isRequired
             isInvalid={!!errors.password}
-            isDisabled={form.formState.isLoading}
+            isDisabled={form.formState.isSubmitting}
             aria-label={t('password')}
           >
             <Label htmlFor="password-input" aria-labelledby="password-input">
@@ -83,7 +83,7 @@ export default function SignInForm() {
             <Input
               id="password-input"
               type="password"
-              disabled={form.formState.isLoading}
+              disabled={form.formState.isSubmitting}
               {...form.register('password')}
             />
             <FieldError>{errors.password?.message ? t(errors.password.message) : ''}</FieldError>
