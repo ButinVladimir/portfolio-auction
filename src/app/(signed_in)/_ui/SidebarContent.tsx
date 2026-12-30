@@ -1,6 +1,6 @@
 'use client';
 
-import { Button, Drawer, Spinner, Link, Typography } from '@heroui/react';
+import { Button, Drawer, Spinner, Link, linkVariants } from '@heroui/react';
 import { BriefcaseIcon, UserCircleIcon, UserIcon } from '@heroicons/react/24/outline';
 import { useRouter } from 'next/navigation';
 import authClient from '@/app/_lib/auth-client';
@@ -9,6 +9,7 @@ import { useState } from 'react';
 import NavLink from 'next/link';
 import { User } from '@/backend/services/auth';
 import { UserType } from '@/backend/definitions';
+import SidebarSkeleton from './SidebarSkeleton';
 
 export default function SidebarContent() {
   const router = useRouter();
@@ -16,11 +17,13 @@ export default function SidebarContent() {
   const t = useTranslations('layout');
   const [signOutPending, setSignOutPending] = useState(false);
 
-  if (!session?.data?.user) {
-    return <span className="text-md">There will be a skeleton</span>;
+  if (session.isPending || session.isRefetching || !session.data?.user) {
+    return <SidebarSkeleton />;
   }
 
   const user = session.data.user as unknown as User;
+
+  const slots = linkVariants();
 
   const handleSignOut = async () => {
     setSignOutPending(true);
@@ -48,34 +51,28 @@ export default function SidebarContent() {
       </Drawer.Header>
       <Drawer.Body>
         <nav className="flex flex-col gap-4 items-stretch mt-6">
-          <NavLink href="/account-settings">
-            <Link>
-              <Link.Icon className="ms-0.5 mr-1.5 size-6">
-                <UserCircleIcon />
-              </Link.Icon>
-              <Typography type="body">{t('accountSettings')}</Typography>
-            </Link>
+          <NavLink className={slots.base()} href="/account-settings">
+            <Link.Icon className="ms-0.5 mr-1.5 size-6">
+              <UserCircleIcon />
+            </Link.Icon>
+            {t('accountSettings')}
           </NavLink>
 
           {user.user_type === UserType.individual && (
-            <NavLink href="/individual-details">
-              <Link>
-                <Link.Icon className="ms-0.5 mr-1.5 size-6">
-                  <UserIcon />
-                </Link.Icon>
-                <Typography type="body">{t('individualDetails')}</Typography>
-              </Link>
+            <NavLink className={slots.base()} href="/individual-details">
+              <Link.Icon className="ms-0.5 mr-1.5 size-6">
+                <UserIcon />
+              </Link.Icon>
+              {t('individualDetails')}
             </NavLink>
           )}
 
           {user.user_type === UserType.legalEntity && (
-            <NavLink href="/legal-entity-details">
-              <Link>
-                <Link.Icon className="ms-0.5 mr-1.5 size-6">
-                  <BriefcaseIcon />
-                </Link.Icon>
-                <Typography type="body">{t('legalEntityDetails')}</Typography>
-              </Link>
+            <NavLink className={slots.base()} href="/legal-entity-details">
+              <Link.Icon className="ms-0.5 mr-1.5 size-6">
+                <BriefcaseIcon />
+              </Link.Icon>
+              {t('legalEntityDetails')}
             </NavLink>
           )}
         </nav>

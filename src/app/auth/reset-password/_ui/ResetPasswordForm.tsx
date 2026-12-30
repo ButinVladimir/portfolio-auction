@@ -14,6 +14,7 @@ import {
   toast,
 } from '@heroui/react';
 import { useRouter } from 'next/navigation';
+import { useLayoutEffect } from 'react';
 import { useTranslations } from 'next-intl';
 import authClient from '@/app/_lib/auth-client';
 import { ResetPasswordFormSchema, changePasswordFormSchema } from '../_lib/definitions';
@@ -36,6 +37,12 @@ export default function ResetPasswordForm(props: IResetPasswordFormProps) {
       confirm_password: '',
     },
   });
+
+  useLayoutEffect(() => {
+    return () => {
+      form.reset();
+    };
+  }, [form]);
 
   const errors = form.formState.errors;
 
@@ -63,7 +70,7 @@ export default function ResetPasswordForm(props: IResetPasswordFormProps) {
           <TextField
             isRequired
             isInvalid={!!errors.password}
-            isDisabled={formState.isSubmitting}
+            isDisabled={form.formState.isSubmitting}
             aria-label={t('password')}
           >
             <Label htmlFor="password" aria-labelledby="password">
@@ -76,11 +83,11 @@ export default function ResetPasswordForm(props: IResetPasswordFormProps) {
           <TextField
             isRequired
             isInvalid={!!errors.confirm_password}
-            isDisabled={formState.isSubmitting}
-            aria-label={t('confirm_password')}
+            isDisabled={form.formState.isSubmitting}
+            aria-label={t('confirmPassword')}
           >
             <Label htmlFor="confirm-password" aria-labelledby="confirm-password">
-              {t('confirm_password')}
+              {t('confirmPassword')}
             </Label>
             <Input id="confirm-password" type="password" {...form.register('confirm_password')} />
             <FieldError>

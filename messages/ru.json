@@ -1,6 +1,7 @@
 {
   "SignInPage": {
-    "title": "Регистрация",
+    "title": "Вход",
+    "pageDescription": "Форма входа",
     "accountEmail": "Емейл аккаунта",
     "password": "Пароль",
     "resetPassword": "Сменить пароль",
@@ -11,6 +12,7 @@
   },
   "SignUpPage": {
     "title": "Регистрация",
+    "pageDescription": "Форма регистрации",
     "selectAnAccountType": "Выберите тип аккаунта",
     "individual": "Физическое лицо",
     "legalEntity": "Юридическое лицо",
@@ -28,20 +30,26 @@
     "errorPasswordsDoNotMatch": "Пароли не совпадают"
   },
   "SignUpCompletedPage": {
+    "title": "Регистрация завершена",
+    "pageDescription": "Сообщение о завершении регистрации",
     "message": "Ваш аккаунт создан. Чтобы подтвердить создание аккаунта, перейдите по ссылке из письма."
   },
   "RequestPasswordResetPage": {
     "title": "Запрос на сброс пароля",
+    "pageDescription": "Форма запроса сброса пароля",
     "accountEmail": "Емейл аккаунта",
     "signIn": "Войти",
     "requestPasswordReset": "Запросить сброс пароля",
     "errorIncorrectEmail": "Некорректный емейл"
   },
   "RequestPasswordResetCompletedPage": {
+    "title": "Запрос сброса пароля создан",
+    "pageDescription": "Сообщение о создании запроса сброса пароля",
     "message": "Запрос на сброс пароля для вашего аккаунта создан. Чтобы сбросить пароль, перейдите по ссылке из письма."
   },
   "ResetPasswordPage": {
     "title": "Сброс пароля",
+    "pageDescription": "Форма сброса пароля",
     "password": "Пароль",
     "confirmPassword": "Подтвердите пароль",
     "resetPassword": "Сбросить пароль",
@@ -49,10 +57,14 @@
     "errorPasswordsDoNotMatch": "Пароли не совпадают"
   },
   "ResetPasswordCompletedPage": {
+    "title": "Сброс пароля завершен",
+    "pageDescription": "Сообщение о завершении сброса пароля",
     "message": "Пароль изменен. Теперь вам нужно войти, используя новый пароль. Вернитесь на страницу входа.",
     "signIn": "Войти"
   },
   "AccountSettingsPage": {
+    "title": "Настройки пользователя",
+    "pageDescription": "Настройки пользователя",
     "changeEmail": "Изменить емейл",
     "changePassword": "Изменить пароль",
     "deleteAccount": "Удалить аккаунт",
@@ -74,6 +86,7 @@
   },
   "individualDetails": {
     "title": "Данные физического лица",
+    "pageDescription": "Форма данных физического лица",
     "firstName": "Имя",
     "lastName": "Фамилия",
     "identificationNumber": "Идентификационный номер",
@@ -94,6 +107,7 @@
   },
   "legalEntityDetails": {
     "title": "Данные юридического лица",
+    "pageDescription": "Форма данных юридического лица",
     "name": "Название",
     "identificationNumber": "Идентификационный номер",
     "address": "Адрес",
@@ -118,6 +132,8 @@
     "INVALID_PASSWORD": "Неправильный пароль"
   },
   "layout": {
+    "pageTitle": "%s | Аукцион",
+    "projectDescription": "Пример проекта аукциона для портфолио",
     "signOut": "Выйти",
     "accountSettings": "Настройки пользователя",
     "individualDetails": "Данные физического лица",

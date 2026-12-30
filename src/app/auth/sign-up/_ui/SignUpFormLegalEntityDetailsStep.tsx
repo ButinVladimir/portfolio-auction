@@ -39,7 +39,7 @@ export default function SignUpFormLegalEntityDetailsStep(
           <TextField
             isRequired
             isInvalid={!!errors.name}
-            isDisabled={formState.isSubmitting}
+            isDisabled={form.formState.isSubmitting}
             aria-label={t('name')}
           >
             <Label htmlFor="name" aria-labelledby="name">
@@ -52,7 +52,7 @@ export default function SignUpFormLegalEntityDetailsStep(
           <TextField
             isRequired
             isInvalid={!!errors.identification_number}
-            isDisabled={formState.isSubmitting}
+            isDisabled={form.formState.isSubmitting}
             aria-label={t('identificationNumber')}
           >
             <Label htmlFor="identification-number" aria-labelledby="identification-number">
@@ -67,7 +67,7 @@ export default function SignUpFormLegalEntityDetailsStep(
           <TextField
             isRequired
             isInvalid={!!errors.address}
-            isDisabled={formState.isSubmitting}
+            isDisabled={form.formState.isSubmitting}
             aria-label={t('address')}
           >
             <Label htmlFor="address" aria-labelledby="address">
@@ -80,7 +80,7 @@ export default function SignUpFormLegalEntityDetailsStep(
           <TextField
             isRequired
             isInvalid={!!errors.contact_email}
-            isDisabled={formState.isSubmitting}
+            isDisabled={form.formState.isSubmitting}
             aria-label={t('contactEmail')}
           >
             <Label htmlFor="contact-email" aria-labelledby="contact-email">
@@ -95,7 +95,7 @@ export default function SignUpFormLegalEntityDetailsStep(
           <TextField
             isRequired
             isInvalid={!!errors.contact_phone}
-            isDisabled={formState.isSubmitting}
+            isDisabled={form.formState.isSubmitting}
             aria-label={t('contactPhone')}
           >
             <Label htmlFor="contact-phone" aria-labelledby="contact-phone">

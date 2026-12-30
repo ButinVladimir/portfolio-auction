@@ -14,12 +14,15 @@ import {
 } from '@heroui/react';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useTranslations } from 'next-intl';
+import { useLayoutEffect } from 'react';
 import { IndividualDetailsFormSchema, individualDetailsFormSchema } from '@/app/_lib/definitions';
 import { updateIndividualDetails } from '../_actions/update-individual-details';
 
 interface IndividualDetailsFormProps {
   defaultValues: IndividualDetailsFormSchema;
 }
+
+export const dynamic = 'force-dynamic';
 
 export default function IndividualDetailsForm(props: IndividualDetailsFormProps) {
   const { defaultValues } = props;
@@ -30,6 +33,12 @@ export default function IndividualDetailsForm(props: IndividualDetailsFormProps)
     mode: 'onTouched',
     defaultValues,
   });
+
+  useLayoutEffect(() => {
+    return () => {
+      form.reset();
+    };
+  }, [form]);
 
   const handleSubmit = form.handleSubmit(async (data) => {
     try {

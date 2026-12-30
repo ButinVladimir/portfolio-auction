@@ -1,15 +1,25 @@
 import { Typography } from '@heroui/react';
 import type { Metadata } from 'next';
+import { redirect } from 'next/navigation';
 import { getTranslations } from 'next-intl/server';
+import getUser from '@/app/_lib/get-user';
 
-export const metadata: Metadata = {
-  title: 'Password Reset Requested',
-  description: 'Password reset requested message',
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations('RequestPasswordResetCompletedPage');
 
-export const instant = false;
+  return {
+    title: t('title'),
+    description: t('pageDescription'),
+  };
+}
 
 export default async function RequestPasswordResetCompletedPage() {
+  const user = await getUser();
+
+  if (user) {
+    redirect('/welcome');
+  }
+
   const t = await getTranslations('RequestPasswordResetCompletedPage');
 
   return (

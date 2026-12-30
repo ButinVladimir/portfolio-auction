@@ -1,5 +1,6 @@
 'use client';
 
+import { useLayoutEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import {
@@ -32,6 +33,12 @@ export default function RequestPasswordResetForm() {
     },
   });
   const router = useRouter();
+
+  useLayoutEffect(() => {
+    return () => {
+      form.reset();
+    };
+  }, [form]);
 
   const errors = form.formState.errors;
 

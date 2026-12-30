@@ -1,6 +1,7 @@
 {
   "SignInPage": {
     "title": "Sign in",
+    "pageDescription": "Sign in form",
     "accountEmail": "Account email",
     "password": "Password",
     "resetPassword": "Reset password",
@@ -11,6 +12,7 @@
   },
   "SignUpPage": {
     "title": "Sign up",
+    "pageDescription": "Sign up form",
     "selectAnAccountType": "Select an account type",
     "individual": "Individual",
     "legalEntity": "Legal entity",
@@ -28,20 +30,26 @@
     "errorPasswordsDoNotMatch": "Passwords don't match"
   },
   "SignUpCompletedPage": {
+    "title": "Sign up completed",
+    "pageDescription": "Sign up completed message",
     "message": "Your account has been created. To confirm that you have created your account, please visit the link from email."
   },
   "RequestPasswordResetPage": {
     "title": "Password reset request",
+    "pageDescription": "Request password reset form",
     "accountEmail": "Account email",
     "signIn": "Sign in",
     "requestPasswordReset": "Request password reset",
     "errorIncorrectEmail": "Email is incorrect"
   },
   "RequestPasswordResetCompletedPage": {
+    "title": "Password reset requested",
+    "pageDescription": "Password reset requested message",
     "message": "Request to reset a password for your account has been created. To reset your password, please visit the link from email."
   },
   "ResetPasswordPage": {
     "title": "Reset password",
+    "pageDescription": "Reset password form",
     "password": "Password",
     "confirmPassword": "Confirm password",
     "resetPassword": "Reset password",
@@ -49,10 +57,14 @@
     "errorPasswordsDoNotMatch": "Passwords don't match"
   },
   "ResetPasswordCompletedPage": {
+    "title": "Password reset completed",
+    "pageDescription": "Password reset completed message",
     "message": "Password has been changed. Now you need to sign in using new password. Please return to sign in page.",
     "signIn": "Sign in"
   },
   "AccountSettingsPage": {
+    "title": "Account settings",
+    "pageDescription": "Account settings",
     "changeEmail": "Change email",
     "changePassword": "Change password",
     "deleteAccount": "Delete account",
@@ -74,6 +86,7 @@
   },
   "individualDetails": {
     "title": "Individual details",
+    "pageDescription": "Individual details form",
     "firstName": "First name",
     "lastName": "Last name",
     "identificationNumber": "Identification number",
@@ -94,6 +107,7 @@
   },
   "legalEntityDetails": {
     "title": "Legal entity details",
+    "pageDescription": "Legal entity details form",
     "name": "Name",
     "identificationNumber": "Identification number",
     "address": "Address",
@@ -118,6 +132,8 @@
     "INVALID_PASSWORD": "Invalid password"
   },
   "layout": {
+    "pageTitle": "%s | Auction",
+    "projectDescription": "Auction example project for portfolio",
     "signOut": "Sign out",
     "accountSettings": "Account settings",
     "individualDetails": "Individual details",

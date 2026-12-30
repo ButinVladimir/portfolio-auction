@@ -1,3 +1,5 @@
+import { Skeleton } from '@heroui/react';
+
 export default function Loading() {
-  return <span className="text-md">Loading...</span>;
+  return <Skeleton className="w-full h-6 rounded" />;
 }

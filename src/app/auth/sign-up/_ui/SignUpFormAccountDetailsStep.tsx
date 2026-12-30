@@ -73,7 +73,7 @@ export default function SignUpFormAccountDetailsStep(props: SignUpFormAccountDet
           <TextField
             isRequired
             isInvalid={!!errors.user_email}
-            isDisabled={formState.isSubmitting}
+            isDisabled={form.formState.isSubmitting}
             aria-label={t('accountEmail')}
           >
             <Label htmlFor="user-email" aria-labelledby="user-email">
@@ -88,7 +88,7 @@ export default function SignUpFormAccountDetailsStep(props: SignUpFormAccountDet
           <TextField
             isRequired
             isInvalid={!!errors.password}
-            isDisabled={formState.isSubmitting}
+            isDisabled={form.formState.isSubmitting}
             aria-label={t('password')}
           >
             <Label htmlFor="password" aria-labelledby="password">
@@ -101,11 +101,11 @@ export default function SignUpFormAccountDetailsStep(props: SignUpFormAccountDet
           <TextField
             isRequired
             isInvalid={!!errors.confirm_password}
-            isDisabled={formState.isSubmitting}
-            aria-label={t('confirm_password')}
+            isDisabled={form.formState.isSubmitting}
+            aria-label={t('confirmPassword')}
           >
             <Label htmlFor="confirm-password" aria-labelledby="confirm-password">
-              {t('confirm_password')}
+              {t('confirmPassword')}
             </Label>
             <Input id="confirm-password" type="password" {...form.register('confirm_password')} />
             <FieldError>

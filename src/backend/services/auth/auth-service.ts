@@ -108,7 +108,10 @@ export default class AuthService implements IAuthService {
         image?: string | null;
       },
     });
-    await this.auth.api.revokeSessions({
+    await this.auth.api.revokeOtherSessions({
+      headers: awaitedHeaders,
+    });
+    await this.auth.api.signOut({
       headers: awaitedHeaders,
     });
   }

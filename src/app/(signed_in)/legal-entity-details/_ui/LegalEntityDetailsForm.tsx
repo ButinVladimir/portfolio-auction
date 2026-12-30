@@ -14,12 +14,15 @@ import {
 } from '@heroui/react';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useTranslations } from 'next-intl';
+import { useLayoutEffect } from 'react';
 import { legalEntityDetailsFormSchema, LegalEntityDetailsFormSchema } from '@/app/_lib/definitions';
 import { updateLegalEntityDetails } from '../_actions/update-legal-entity-details';
 
 interface LegalEntityDetailsFormProps {
   defaultValues: LegalEntityDetailsFormSchema;
 }
+
+export const dynamic = 'force-dynamic';
 
 export default function LegalEntityDetailsForm(props: LegalEntityDetailsFormProps) {
   const { defaultValues } = props;
@@ -30,6 +33,12 @@ export default function LegalEntityDetailsForm(props: LegalEntityDetailsFormProp
     mode: 'onTouched',
     defaultValues,
   });
+
+  useLayoutEffect(() => {
+    return () => {
+      form.reset();
+    };
+  }, [form]);
 
   const handleSubmit = form.handleSubmit(async (data) => {
     try {

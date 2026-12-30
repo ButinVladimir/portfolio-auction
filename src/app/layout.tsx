@@ -1,9 +1,9 @@
 import type { Metadata } from 'next';
 import { Geist, Geist_Mono } from 'next/font/google';
 import { ThemeProvider } from 'next-themes';
-import { NextIntlClientProvider } from 'next-intl';
 import { Toast } from '@heroui/react';
 import './globals.css';
+import { getTranslations } from 'next-intl/server';
 
 const geistSans = Geist({
   variable: '--font-geist-sans',
@@ -15,15 +15,17 @@ const geistMono = Geist_Mono({
   subsets: ['latin'],
 });
 
-export const metadata: Metadata = {
-  title: {
-    template: '%s | Auction',
-    default: '',
-  },
-  description: 'Auction example project for portfolio',
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations('layout');
 
-export const instant = false;
+  return {
+    title: {
+      template: t('pageTitle'),
+      default: '',
+    },
+    description: t('projectDescription'),
+  };
+}
 
 export default function RootLayout({ children }: LayoutProps<'/'>) {
   return (
@@ -34,9 +36,7 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
     >
       <body className="min-h-full">
         <Toast.Provider />
-        <ThemeProvider themes={['light', 'dark']}>
-          <NextIntlClientProvider>{children}</NextIntlClientProvider>
-        </ThemeProvider>
+        <ThemeProvider themes={['light', 'dark']}>{children}</ThemeProvider>
       </body>
     </html>
   );

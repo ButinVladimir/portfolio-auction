@@ -1,15 +1,25 @@
 import { Typography } from '@heroui/react';
 import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
+import { redirect } from 'next/navigation';
+import getUser from '@/app/_lib/get-user';
 
-export const metadata: Metadata = {
-  title: 'Sign Up Completed',
-  description: 'Sign up completed message',
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations('SignUpCompletedPage');
 
-export const instant = false;
+  return {
+    title: t('title'),
+    description: t('pageDescription'),
+  };
+}
 
 export default async function SignUpCompletedPage() {
+  const user = await getUser();
+
+  if (user) {
+    redirect('/welcome');
+  }
+
   const t = await getTranslations('SignUpCompletedPage');
 
   return (

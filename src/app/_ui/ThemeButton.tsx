@@ -1,6 +1,6 @@
 'use client';
 
-import { Button } from '@heroui/react';
+import { Button, Spinner } from '@heroui/react';
 import { SunIcon, MoonIcon } from '@heroicons/react/24/solid';
 import { useEffect, useState } from 'react';
 import { useTheme } from 'next-themes';
@@ -15,7 +15,11 @@ export default function ThemeButton() {
   }, []);
 
   if (!mounted) {
-    return null;
+    return (
+      <Button className="bg-transparent hover:text-foreground">
+        <Spinner className="text-background" size="sm" />
+      </Button>
+    );
   }
 
   const handleSwitchTheme = () => {
